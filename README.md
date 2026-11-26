@@ -61,6 +61,9 @@ AGENTS.md                 Avisos de Next.js 16 (lo regenera `next dev`)
 .claude/agents/           Subagentes Develop y Testing
 docs/DIRECTRICES.md       Reglas que Develop cumple y Testing verifica
 docs/ENTREGA.md           Checklist del entregable de la prueba
+docs/CONTENIDO-CAMPUS.md  Inventario del temario y modelo de datos
+content/campus.json       Datos del campus (fuente de verdad, estáticos)
+content/fuente/           El artifact original y el script de extracción
 src/app/                  Rutas (App Router)
 src/components/           Componentes de interfaz
 src/lib/                  Lógica de dominio y acceso a datos

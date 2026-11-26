@@ -91,10 +91,18 @@ Vienen de las condiciones de la prueba técnica:
 
 ## 4. Contenido del campus
 
-El temario (módulos y lecciones) **no se inventa**. Viene de un artifact de
-Claude que ya tiene Carlos, con el campus medio hecho. Si falta contenido,
-el Orquestador se lo pide a Carlos; Develop nunca rellena con temario inventado
-ni con *lorem ipsum* de relleno que parezca real.
+El temario **no se inventa**. Está extraído del artifact «Campus Dataviz» de
+Carlos y versionado en el repositorio:
+
+- `content/campus.json` — los datos del campus (8 asignaturas, 88 sesiones,
+  62 recursos). **Es la fuente de verdad** y lo que consume la app.
+- `content/fuente/` — el artifact original y el script de extracción.
+- `docs/CONTENIDO-CAMPUS.md` — inventario, modelo de datos y las cuatro vistas
+  que hay que portar.
+
+Si falta contenido, el Orquestador se lo pide a Carlos. Develop nunca rellena
+con temario inventado ni con *lorem ipsum* que parezca real, y no edita
+`content/campus.json` a mano sin que el Orquestador lo apruebe.
 
 ---
 

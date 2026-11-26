@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Material de origen del campus: copia literal del artifact, no se lintea.
+    "content/fuente/**",
   ]),
 ]);
 

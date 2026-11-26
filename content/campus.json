@@ -1,0 +1,2126 @@
+{
+  "_origen": "Extraído literalmente del artifact de Claude «Campus Dataviz» (claude.ai/artifact/VhRegQR9dHh5LMT4qGfQvP). No editar a mano sin anotar el cambio.",
+  "guia": "https://claude.ai/artifact/VXEuWowefJXB9ZacBtfkuB",
+  "tiposDeRecurso": {
+    "lectura": "Lectura",
+    "curso": "Curso",
+    "herramienta": "Herramienta",
+    "datos": "Datos",
+    "comunidad": "Comunidad"
+  },
+  "subjects": [
+    {
+      "id": "A1",
+      "name": "Fundamentos de visualización",
+      "description": "Elegir el gráfico, color, escala y anotación con intención.",
+      "deliverable": "5 gráficos rehechos"
+    },
+    {
+      "id": "A2",
+      "name": "Análisis de datos moderno",
+      "description": "SQL con DuckDB, Polars, estadística e informes en Quarto.",
+      "deliverable": "P1 · Informe reproducible"
+    },
+    {
+      "id": "A3",
+      "name": "Cartografía y geodatos",
+      "description": "GeoPandas, clasificación, proyecciones, QGIS e Illustrator.",
+      "deliverable": "P2 · Mapa editorial de Murcia"
+    },
+    {
+      "id": "A4",
+      "name": "Visualización web",
+      "description": "Svelte, D3 y Observable Plot, responsive y accesible.",
+      "deliverable": "P3 · Mercado de la piedra natural"
+    },
+    {
+      "id": "A5",
+      "name": "Interactividad avanzada",
+      "description": "Mapas web, canvas y WebGL, scrollytelling.",
+      "deliverable": "P4 · Scrollytelling"
+    },
+    {
+      "id": "A6",
+      "name": "Dashboards y BI",
+      "description": "Power Query, modelo en estrella, DAX y dashboards con código.",
+      "deliverable": "P5 · Comparativa de dashboards"
+    },
+    {
+      "id": "A7",
+      "name": "Narrativa de datos",
+      "description": "Encontrar la historia y plantear el proyecto final.",
+      "deliverable": "Anteproyecto del TFM"
+    },
+    {
+      "id": "TFM",
+      "name": "Trabajo Fin de Máster",
+      "description": "Pieza interactiva basada en un análisis propio, publicada y defendida.",
+      "deliverable": "TFM entregado"
+    }
+  ],
+  "resources": [
+    {
+      "id": "wilke",
+      "subjectId": "A1",
+      "name": "Fundamentals of Data Visualization, Claus Wilke",
+      "url": "https://clauswilke.com/dataviz/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "dwblog",
+      "subjectId": "A1",
+      "name": "Blog de Datawrapper",
+      "url": "https://blog.datawrapper.de/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "cairo",
+      "subjectId": "A1",
+      "name": "How Charts Lie, Alberto Cairo",
+      "url": "https://www.albertocairo.com/",
+      "cost": "barato",
+      "kind": "lectura"
+    },
+    {
+      "id": "dwacad",
+      "subjectId": "A1",
+      "name": "Datawrapper Academy",
+      "url": "https://academy.datawrapper.de/",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "ftvv",
+      "subjectId": "A1",
+      "name": "Visual Vocabulary del Financial Times",
+      "url": "https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "dw",
+      "subjectId": "A1",
+      "name": "Datawrapper",
+      "url": "https://www.datawrapper.de/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "mc30",
+      "subjectId": "A1",
+      "name": "#30DayMapChallenge",
+      "url": "https://30daymapchallenge.com/",
+      "cost": "gratis",
+      "kind": "comunidad"
+    },
+    {
+      "id": "ine",
+      "subjectId": "A2",
+      "name": "INE",
+      "url": "https://www.ine.es/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "eurostat",
+      "subjectId": "A2",
+      "name": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/data/database",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "sqlbolt",
+      "subjectId": "A2",
+      "name": "SQLBolt",
+      "url": "https://sqlbolt.com/",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "kaggle",
+      "subjectId": "A2",
+      "name": "Kaggle Learn (SQL y pandas)",
+      "url": "https://www.kaggle.com/learn",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "duckdb",
+      "subjectId": "A2",
+      "name": "Documentación de DuckDB",
+      "url": "https://duckdb.org/docs/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "polars",
+      "subjectId": "A2",
+      "name": "Guía de usuario de Polars",
+      "url": "https://docs.pola.rs/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "mckinney",
+      "subjectId": "A2",
+      "name": "Python for Data Analysis, Wes McKinney",
+      "url": "https://wesmckinney.com/book/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "openintro",
+      "subjectId": "A2",
+      "name": "OpenIntro Statistics",
+      "url": "https://www.openintro.org/book/os/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "seeing",
+      "subjectId": "A2",
+      "name": "Seeing Theory",
+      "url": "https://seeing-theory.brown.edu/",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "quarto",
+      "subjectId": "A2",
+      "name": "Quarto: Get Started",
+      "url": "https://quarto.org/docs/get-started/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "altair",
+      "subjectId": "A2",
+      "name": "Altair",
+      "url": "https://altair-viz.github.io/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "gds",
+      "subjectId": "A3",
+      "name": "Geographic Data Science with Python",
+      "url": "https://geographicdata.science/book/intro.html",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "axis",
+      "subjectId": "A3",
+      "name": "Cartography Guide, Axis Maps",
+      "url": "https://www.axismaps.com/guide",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "geopandas",
+      "subjectId": "A3",
+      "name": "Documentación de GeoPandas",
+      "url": "https://geopandas.org/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "st",
+      "subjectId": "A3",
+      "name": "Introduction to QGIS, Spatial Thoughts",
+      "url": "https://spatialthoughts.com/courses/introduction-to-qgis",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "pw",
+      "subjectId": "A3",
+      "name": "Projection Wizard",
+      "url": "https://projectionwizard.org/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "dom",
+      "subjectId": "A3",
+      "name": "Storytelling with Data in Illustrator (Domestika)",
+      "url": "https://www.domestika.org/en/courses/3601-information-design-storytelling-with-data-in-illustrator",
+      "cost": "barato",
+      "kind": "curso"
+    },
+    {
+      "id": "qgisexp",
+      "subjectId": "A3",
+      "name": "Exportar composiciones desde QGIS",
+      "url": "https://docs.qgis.org/latest/es/docs/user_manual/print_composer/create_output.html",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "cnig",
+      "subjectId": "A3",
+      "name": "Centro de Descargas del CNIG",
+      "url": "https://centrodedescargas.cnig.es/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "crem",
+      "subjectId": "A3",
+      "name": "CREM / Econet",
+      "url": "https://econet.carm.es/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "ne",
+      "subjectId": "A3",
+      "name": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "svelte",
+      "subjectId": "A4",
+      "name": "Tutorial oficial de Svelte",
+      "url": "https://svelte.dev/tutorial",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "plot",
+      "subjectId": "A4",
+      "name": "Observable Plot",
+      "url": "https://observablehq.com/plot/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "watt",
+      "subjectId": "A4",
+      "name": "How to learn D3.js, Amelia Wattenberger",
+      "url": "https://wattenberger.com/blog/d3",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "d3",
+      "subjectId": "A4",
+      "name": "Documentación de D3",
+      "url": "https://d3js.org/getting-started",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "chartab",
+      "subjectId": "A4",
+      "name": "Chartability (accesibilidad)",
+      "url": "https://chartability.fizz.studio/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "beeswarm",
+      "subjectId": "A4",
+      "name": "Beeswarm con Svelte y D3 (Newline)",
+      "url": "https://newline.co/courses/building-a-beeswarm-chart-with-svelte-and-d3",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "fcc",
+      "subjectId": "A4",
+      "name": "Curso Svelte + D3 (freeCodeCamp)",
+      "url": "https://www.freecodecamp.org/news/learn-interactive-data-visualization-with-svelte-and-d3/",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "d3geo",
+      "subjectId": "A4",
+      "name": "d3-geo",
+      "url": "https://d3js.org/d3-geo",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "mapshaper",
+      "subjectId": "A4",
+      "name": "Mapshaper",
+      "url": "https://mapshaper.org/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "topojson",
+      "subjectId": "A4",
+      "name": "TopoJSON",
+      "url": "https://github.com/topojson/topojson",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "obsgal",
+      "subjectId": "A4",
+      "name": "Galería de D3 en Observable",
+      "url": "https://observablehq.com/@d3/gallery",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "layercake",
+      "subjectId": "A4",
+      "name": "LayerCake",
+      "url": "https://layercake.graphics/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "comtrade",
+      "subjectId": "A4",
+      "name": "UN Comtrade",
+      "url": "https://comtradeplus.un.org/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "newline",
+      "subjectId": "A4",
+      "name": "Better Data Visualizations with Svelte (plan B)",
+      "url": "https://newline.co/courses/better-data-visualizations-with-svelte",
+      "cost": "pago",
+      "kind": "curso"
+    },
+    {
+      "id": "knight",
+      "subjectId": "A5",
+      "name": "Hands-On Mapmaking for Journalism (Knight Center)",
+      "url": "https://journalismcourses.org/pt-br/?p=57184",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "maplibre",
+      "subjectId": "A5",
+      "name": "MapLibre GL JS",
+      "url": "https://maplibre.org/maplibre-gl-js/docs/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "protomaps",
+      "subjectId": "A5",
+      "name": "Protomaps",
+      "url": "https://docs.protomaps.com/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "canvas",
+      "subjectId": "A5",
+      "name": "Tutorial de Canvas (MDN)",
+      "url": "https://developer.mozilla.org/es/docs/Web/API/Canvas_API/Tutorial",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "deck",
+      "subjectId": "A5",
+      "name": "deck.gl",
+      "url": "https://deck.gl/docs",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "scrollama",
+      "subjectId": "A5",
+      "name": "Scrollama",
+      "url": "https://github.com/russellsamora/scrollama",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "pudstart",
+      "subjectId": "A5",
+      "name": "Plantilla Svelte de The Pudding",
+      "url": "https://github.com/the-pudding/svelte-starter",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "pudding",
+      "subjectId": "A5",
+      "name": "The Pudding",
+      "url": "https://pudding.cool/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "renfe",
+      "subjectId": "A5",
+      "name": "Datos abiertos de Renfe (GTFS)",
+      "url": "https://data.renfe.com/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "marmenor",
+      "subjectId": "A5",
+      "name": "Canal Mar Menor",
+      "url": "https://canalmarmenor.carm.es/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "mslearn",
+      "subjectId": "A6",
+      "name": "Power BI en Microsoft Learn",
+      "url": "https://learn.microsoft.com/es-es/training/powerplatform/power-bi",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "dax",
+      "subjectId": "A6",
+      "name": "DAX Guide (SQLBI)",
+      "url": "https://dax.guide/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "ddp",
+      "subjectId": "A6",
+      "name": "Dashboard Design Patterns",
+      "url": "https://dashboarddesignpatterns.github.io/",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "obsfw",
+      "subjectId": "A6",
+      "name": "Observable Framework",
+      "url": "https://observablehq.com/framework/",
+      "cost": "gratis",
+      "kind": "herramienta"
+    },
+    {
+      "id": "pl300",
+      "subjectId": "A6",
+      "name": "Guía de estudio del PL-300",
+      "url": "https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "bde",
+      "subjectId": "A6",
+      "name": "Banco de España (estadísticas)",
+      "url": "https://www.bde.es/",
+      "cost": "gratis",
+      "kind": "datos"
+    },
+    {
+      "id": "djh",
+      "subjectId": "A7",
+      "name": "The Data Journalism Handbook",
+      "url": "https://datajournalism.com/read/handbook/one",
+      "cost": "gratis",
+      "kind": "lectura"
+    },
+    {
+      "id": "kcfree",
+      "subjectId": "A7",
+      "name": "Data Journalism and Visualization with Free Tools",
+      "url": "https://www.classcentral.com/course/independent-data-journalism-and-visualization-with-free-tools-17192",
+      "cost": "gratis",
+      "kind": "curso"
+    },
+    {
+      "id": "dvs",
+      "subjectId": "TFM",
+      "name": "Data Visualization Society",
+      "url": "https://www.datavisualizationsociety.org/",
+      "cost": "gratis",
+      "kind": "comunidad"
+    },
+    {
+      "id": "tidy",
+      "subjectId": "TFM",
+      "name": "#TidyTuesday",
+      "url": "https://github.com/rfordatascience/tidytuesday",
+      "cost": "gratis",
+      "kind": "comunidad"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "A1-01",
+      "subjectId": "A1",
+      "number": 1,
+      "type": "learn",
+      "title": "Codificación, ejes y color",
+      "steps": [
+        "Lee en Wilke el capítulo 2 (cómo se traducen los datos a posición, color o tamaño), el 3 (ejes y escalas) y el 4 (escalas de color). Calcula unos 90 minutos.",
+        "Fíjate en los ejemplos marcados como «bad» o «ugly»: son los errores que más verás en prensa.",
+        "Abre tu cuaderno y escribe 3 ideas en forma de regla que puedas aplicar. Ejemplo: «En un gráfico de barras el eje empieza en cero, porque la longitud de la barra es el valor»."
+      ],
+      "resourceIds": [
+        "wilke"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "3 reglas propias en el cuaderno y claridad sobre cuándo usar una escala de color secuencial, divergente o categórica."
+    },
+    {
+      "id": "A1-02",
+      "subjectId": "A1",
+      "number": 2,
+      "type": "do",
+      "title": "Primeros gráficos en Datawrapper",
+      "steps": [
+        "Crea una cuenta gratuita en Datawrapper.",
+        "En Datawrapper Academy sigue los tutoriales de gráfico de barras, de líneas y de mapa coroplético con sus datos de ejemplo.",
+        "Mira el tema del día del #30DayMapChallenge, haz un mapa sencillo y publícalo con el hashtag en LinkedIn o Bluesky."
+      ],
+      "resourceIds": [
+        "dwacad",
+        "dw",
+        "mc30"
+      ],
+      "activityCode": "A1.3",
+      "flag": null,
+      "outcome": "3 gráficos de práctica en tu cuenta y tu primer mapa publicado."
+    },
+    {
+      "id": "A1-03",
+      "subjectId": "A1",
+      "number": 3,
+      "type": "learn",
+      "title": "Principios de diseño",
+      "steps": [
+        "Lee en Wilke los capítulos 17-20: tinta proporcional, solapamiento de puntos, uso del color con criterio y redundancia.",
+        "Descarga el póster del Visual Vocabulary del FT y tenlo a mano: es la chuleta de «qué gráfico para qué pregunta».",
+        "En el cuaderno, escribe 3 reglas nuevas y una lista de 5 tipos de pregunta (cambio en el tiempo, ranking, parte de un todo, distribución, relación) con el gráfico que usarías en cada una."
+      ],
+      "resourceIds": [
+        "wilke",
+        "ftvv"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Tu propia chuleta de «qué gráfico para qué pregunta»."
+    },
+    {
+      "id": "A1-04",
+      "subjectId": "A1",
+      "number": 4,
+      "type": "do",
+      "title": "Vocabulario visual",
+      "steps": [
+        "En el INE busca una tabla con categorías y años, por ejemplo la tasa de paro por comunidad autónoma en los últimos 10 años, y descárgala en CSV.",
+        "Haz con esos datos 6 gráficos distintos en Datawrapper: barras, líneas, barras apiladas, mapa, tabla con barras y uno a tu elección.",
+        "Escribe una pregunta concreta, elige el gráfico que mejor la responde y justifícalo en 150 palabras en el cuaderno."
+      ],
+      "resourceIds": [
+        "ine",
+        "dw"
+      ],
+      "activityCode": "A1.1",
+      "flag": null,
+      "outcome": "6 versiones del mismo dato y un texto corto que defiende la mejor."
+    },
+    {
+      "id": "A1-05",
+      "subjectId": "A1",
+      "number": 5,
+      "type": "learn",
+      "title": "Color y anotación",
+      "steps": [
+        "Lee en Wilke los capítulos 21-23: varios paneles, títulos y leyendas, y equilibrio entre datos y contexto.",
+        "En el blog de Datawrapper lee 3 artículos: uno sobre elegir colores, uno sobre títulos o anotaciones y uno a tu elección.",
+        "Con todo lo leído hasta ahora, escribe en el cuaderno tu checklist de 8-10 puntos para revisar un gráfico antes de publicarlo."
+      ],
+      "resourceIds": [
+        "wilke",
+        "dwblog"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Tu checklist de revisión, que usarás en todos los makeovers."
+    },
+    {
+      "id": "A1-06",
+      "subjectId": "A1",
+      "number": 6,
+      "type": "do",
+      "title": "Makeovers 1-3",
+      "steps": [
+        "Recopila 5 gráficos mejorables de prensa española o informes de empresa: haz captura y guarda el enlace a la fuente.",
+        "Para los 3 primeros: consigue o reconstruye los datos, pásales tu checklist y rehazlos en Datawrapper.",
+        "Anota en el cuaderno, por cada gráfico, qué fallaba, qué has cambiado y por qué."
+      ],
+      "resourceIds": [
+        "dw"
+      ],
+      "activityCode": "A1.2",
+      "flag": null,
+      "outcome": "3 parejas antes/después con su explicación."
+    },
+    {
+      "id": "A1-07",
+      "subjectId": "A1",
+      "number": 7,
+      "type": "learn",
+      "title": "Gráficos que engañan",
+      "steps": [
+        "Lee 2-3 capítulos de How Charts Lie; los de escalas manipuladas y datos insuficientes son los más útiles. Si no tienes el libro, repasa Wilke capítulos 2-4 y 17.",
+        "Busca en prensa un ejemplo real de cada trampa que hayas leído.",
+        "Añade esas trampas a tu checklist."
+      ],
+      "resourceIds": [
+        "cairo",
+        "wilke"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Checklist ampliada y una colección de ejemplos reales de gráficos engañosos."
+    },
+    {
+      "id": "A1-08",
+      "subjectId": "A1",
+      "number": 8,
+      "type": "do",
+      "title": "Makeovers 4-5 y entrega",
+      "steps": [
+        "Rehaz los gráficos 4 y 5 con el mismo método.",
+        "Crea la entrada de la entrega en tu web: título, una frase de introducción y los 5 antes/después, cada uno con 2-3 líneas de explicación.",
+        "Autoevalúate con la rúbrica de la guía y apunta qué mejorarías."
+      ],
+      "resourceIds": [
+        "dw"
+      ],
+      "activityCode": "A1.2",
+      "flag": "ent",
+      "outcome": "Entrega A1 publicada en tu web."
+    },
+    {
+      "id": "A2-01",
+      "subjectId": "A2",
+      "number": 1,
+      "type": "learn",
+      "title": "SQL desde cero",
+      "steps": [
+        "Haz las lecciones de SQLBolt: SELECT, WHERE, ORDER BY, JOIN y GROUP BY. Se hacen en el navegador.",
+        "Si ya dominas SQL, haz solo las últimas lecciones como repaso y lee la introducción de DuckDB.",
+        "Escribe en el cuaderno una chuleta con la estructura SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY y un ejemplo de cada parte."
+      ],
+      "resourceIds": [
+        "sqlbolt"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Soltura con consultas básicas y una chuleta propia."
+    },
+    {
+      "id": "A2-02",
+      "subjectId": "A2",
+      "number": 2,
+      "type": "do",
+      "title": "Primeras consultas en DuckDB",
+      "steps": [
+        "Instala DuckDB con pip install duckdb, o descarga su ejecutable de línea de comandos.",
+        "Descarga un CSV grande del INE o de Eurostat (por ejemplo, población por municipio y año) y consúltalo directamente con SELECT * FROM 'archivo.csv', sin importarlo antes.",
+        "Escribe 10 consultas que respondan preguntas reales (¿qué 10 municipios crecieron más?, ¿cuál es la media por provincia?) y guárdalas en a2-analisis/consultas.sql con un comentario cada una."
+      ],
+      "resourceIds": [
+        "duckdb",
+        "ine",
+        "eurostat"
+      ],
+      "activityCode": "A2.1",
+      "flag": null,
+      "outcome": "10 consultas comentadas en el repo."
+    },
+    {
+      "id": "A2-03",
+      "subjectId": "A2",
+      "number": 3,
+      "type": "learn",
+      "title": "SQL avanzado",
+      "steps": [
+        "En Kaggle Learn haz el curso Advanced SQL: uniones complejas y funciones de ventana.",
+        "En la documentación de DuckDB lee las páginas de funciones de ventana (Window Functions) y de lectura de Parquet.",
+        "Explica en el cuaderno, con tus palabras y un ejemplo, qué hace OVER (PARTITION BY … ORDER BY …)."
+      ],
+      "resourceIds": [
+        "kaggle",
+        "duckdb"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Entender las funciones de ventana, lo que más diferencia a un analista."
+    },
+    {
+      "id": "A2-04",
+      "subjectId": "A2",
+      "number": 4,
+      "type": "do",
+      "title": "Las 25 consultas",
+      "steps": [
+        "Amplía tu archivo hasta 25 consultas.",
+        "Incluye al menos 5 con funciones de ventana: ranking por provincia, variación respecto al año anterior (LAG), media móvil, porcentaje sobre el total y acumulado.",
+        "Exporta un resultado a Parquet y compara su tamaño con el CSV original."
+      ],
+      "resourceIds": [
+        "duckdb"
+      ],
+      "activityCode": "A2.1",
+      "flag": null,
+      "outcome": "25 consultas comentadas: una prueba pública de tu nivel de SQL."
+    },
+    {
+      "id": "A2-05",
+      "subjectId": "A2",
+      "number": 5,
+      "type": "learn",
+      "title": "Limpieza de datos",
+      "steps": [
+        "Lee en Python for Data Analysis los capítulos 5-7: pandas básico, carga de datos y limpieza.",
+        "Lee en la guía de Polars las secciones Getting started, Expressions y Lazy API.",
+        "Haz en el cuaderno una tabla de equivalencias pandas ↔ Polars con las 8 operaciones que más vayas a usar."
+      ],
+      "resourceIds": [
+        "mckinney",
+        "polars"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber limpiar datos con las dos librerías y entender por qué Polars es más rápido."
+    },
+    {
+      "id": "A2-06",
+      "subjectId": "A2",
+      "number": 6,
+      "type": "do",
+      "title": "Limpieza con Polars",
+      "steps": [
+        "Elige un conjunto de datos sucio de verdad: nulos, fechas como texto, nombres de municipio escritos de varias formas. En datos.gob.es hay muchos.",
+        "Crea a2-analisis/limpieza.ipynb y límpialo paso a paso con Polars: una celda por paso y una línea que explique qué arregla.",
+        "Guarda el resultado limpio en Parquet."
+      ],
+      "resourceIds": [
+        "polars"
+      ],
+      "activityCode": "A2.2",
+      "flag": null,
+      "outcome": "Un notebook de limpieza documentado y datos limpios para la siguiente práctica."
+    },
+    {
+      "id": "A2-07",
+      "subjectId": "A2",
+      "number": 7,
+      "type": "learn",
+      "title": "Agregar y graficar rápido",
+      "steps": [
+        "Lee en Python for Data Analysis los capítulos 8-10: unir tablas, agrupar y agregar.",
+        "Haz en Altair los tutoriales Getting Started y Basic Statistical Visualization."
+      ],
+      "resourceIds": [
+        "mckinney",
+        "altair"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber pasar de una tabla agregada a un gráfico en tres líneas de código."
+    },
+    {
+      "id": "A2-08",
+      "subjectId": "A2",
+      "number": 8,
+      "type": "do",
+      "title": "Notebook exploratorio",
+      "steps": [
+        "Con tus datos limpios, crea a2-analisis/exploracion.ipynb.",
+        "Haz 10-15 gráficos rápidos en Altair sin pulirlos: distribuciones, evolución temporal, comparaciones entre grupos y relaciones entre dos variables.",
+        "Debajo de cada gráfico escribe una línea: qué parece decir y si podría ser ruido (pocos datos, valores atípicos, efecto del tamaño)."
+      ],
+      "resourceIds": [
+        "altair"
+      ],
+      "activityCode": "A2.2",
+      "flag": null,
+      "outcome": "Una exploración con 2-3 posibles historias anotadas."
+    },
+    {
+      "id": "A2-09",
+      "subjectId": "A2",
+      "number": 9,
+      "type": "learn",
+      "title": "Estadística útil",
+      "steps": [
+        "Lee en OpenIntro el capítulo 1 (datos), el 2 (resumir datos) y las partes de distribución normal e intervalos de confianza de los capítulos 4 y 5.",
+        "Haz en Seeing Theory los capítulos Basic Probability y Frequentist Inference.",
+        "Explica en el cuaderno, con un ejemplo de tus datos, qué es un intervalo de confianza."
+      ],
+      "resourceIds": [
+        "openintro",
+        "seeing"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber cuándo una diferencia es real y cuándo puede ser azar."
+    },
+    {
+      "id": "A2-10",
+      "subjectId": "A2",
+      "number": 10,
+      "type": "do",
+      "title": "Incertidumbre visible",
+      "steps": [
+        "Elige una comparación de tu exploración, por ejemplo entre dos grupos.",
+        "Muéstrala de tres formas en Altair: solo la media, la distribución completa (puntos o histograma) y la media con su intervalo de confianza.",
+        "Escribe un párrafo: qué concluiría un lector con cada versión y cuál es la más honesta."
+      ],
+      "resourceIds": [
+        "altair"
+      ],
+      "activityCode": "A2.3",
+      "flag": null,
+      "outcome": "Un mini ensayo visual sobre incertidumbre, muy útil para el portfolio."
+    },
+    {
+      "id": "A2-11",
+      "subjectId": "A2",
+      "number": 11,
+      "type": "learn",
+      "title": "Informes reproducibles",
+      "steps": [
+        "Instala Quarto y sigue Get Started con Python (Jupyter o VS Code).",
+        "Aprende a renderizar a HTML y a publicar en GitHub Pages (sección Publishing de Quarto).",
+        "Lee el capítulo 8 de OpenIntro (regresión lineal) por si tu informe la necesita."
+      ],
+      "resourceIds": [
+        "quarto",
+        "openintro"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Un primer documento de Quarto renderizado."
+    },
+    {
+      "id": "A2-12",
+      "subjectId": "A2",
+      "number": 12,
+      "type": "do",
+      "title": "P1 · Informe reproducible",
+      "steps": [
+        "Elige una pregunta con datos del INE, por ejemplo: ¿en qué provincias ha subido más la vivienda que los salarios?",
+        "Escribe el informe en Quarto: pregunta, datos y fuentes, limpieza con DuckDB o Polars, 4-6 gráficos, conclusiones y limitaciones.",
+        "Publícalo en GitHub Pages y crea la entrada en tu web con enlaces al informe y al repo."
+      ],
+      "resourceIds": [
+        "quarto",
+        "ine"
+      ],
+      "activityCode": "A2.4",
+      "flag": "ent",
+      "outcome": "Entrega P1: tu primer análisis reproducible público."
+    },
+    {
+      "id": "A3-01",
+      "subjectId": "A3",
+      "number": 1,
+      "type": "learn",
+      "title": "Pensar en geográfico",
+      "steps": [
+        "Lee los capítulos 1-3 de Geographic Data Science with Python. Puedes saltarte el código que no te interese.",
+        "En la documentación de GeoPandas haz Introduction to GeoPandas: leer archivos, sistemas de coordenadas y uniones.",
+        "Apunta en el cuaderno la diferencia entre un sistema de coordenadas geográfico (EPSG:4326) y uno proyectado (EPSG:25830, el habitual en España)."
+      ],
+      "resourceIds": [
+        "gds",
+        "geopandas"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber cargar, reproyectar y unir datos geográficos."
+    },
+    {
+      "id": "A3-02",
+      "subjectId": "A3",
+      "number": 2,
+      "type": "do",
+      "title": "Primer coroplético en Python",
+      "steps": [
+        "Descarga en el CNIG las líneas límite municipales y quédate con la Región de Murcia.",
+        "Descarga del CREM una variable por municipio (población o renta) y únela a los municipios por código INE.",
+        "Haz un primer mapa con GeoPandas (.plot o .explore) en a3-mapas/murcia.ipynb."
+      ],
+      "resourceIds": [
+        "cnig",
+        "crem",
+        "geopandas"
+      ],
+      "activityCode": "A3.1",
+      "flag": null,
+      "outcome": "Los 45 municipios con datos unidos y un primer mapa."
+    },
+    {
+      "id": "A3-03",
+      "subjectId": "A3",
+      "number": 3,
+      "type": "learn",
+      "title": "Clasificación, color y proyección",
+      "steps": [
+        "Lee en Axis Maps las secciones de clasificación de datos, color y mapas de coropletas.",
+        "Abre Projection Wizard, marca España y luego el mundo, y anota qué proyecciones te recomienda en cada caso y por qué."
+      ],
+      "resourceIds": [
+        "axis",
+        "pw"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Criterio para elegir clasificación, paleta y proyección."
+    },
+    {
+      "id": "A3-04",
+      "subjectId": "A3",
+      "number": 4,
+      "type": "do",
+      "title": "Tres clasificaciones",
+      "steps": [
+        "Haz el mismo mapa con tres clasificaciones usando la librería mapclassify: cuantiles, cortes naturales (Jenks) e intervalos elegidos por ti.",
+        "Ponlos uno al lado del otro en una sola figura.",
+        "Escribe 150 palabras: qué historia cuenta cada uno y cuál es la más honesta para tu variable."
+      ],
+      "resourceIds": [
+        "geopandas"
+      ],
+      "activityCode": "A3.1",
+      "flag": null,
+      "outcome": "Una comparación que demuestra criterio cartográfico."
+    },
+    {
+      "id": "A3-05",
+      "subjectId": "A3",
+      "number": 5,
+      "type": "learn",
+      "title": "QGIS para componer",
+      "steps": [
+        "Del curso de Spatial Thoughts haz solo los módulos de simbología, etiquetas y composición de impresión (Print Layout).",
+        "Carga tu capa de Murcia en QGIS y prueba la simbología graduada."
+      ],
+      "resourceIds": [
+        "st"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber componer un mapa listo para exportar."
+    },
+    {
+      "id": "A3-06",
+      "subjectId": "A3",
+      "number": 6,
+      "type": "do",
+      "title": "Composición en QGIS",
+      "steps": [
+        "Crea en QGIS una composición con tu mapa, título, leyenda, escala, fuente y un minimapa de situación de España hecho con Natural Earth.",
+        "Cuida la jerarquía: lo importante destaca y el contexto va en gris.",
+        "Exporta a PNG y a SVG."
+      ],
+      "resourceIds": [
+        "st",
+        "ne"
+      ],
+      "activityCode": "A3.2",
+      "flag": null,
+      "outcome": "Un mapa completo y correcto, listo para pulir."
+    },
+    {
+      "id": "A3-07",
+      "subjectId": "A3",
+      "number": 7,
+      "type": "learn",
+      "title": "Diseño editorial",
+      "steps": [
+        "Compra el curso de Domestika de Valentina D'Efilippo; espera a una oferta, suele bajar a 10-15 €.",
+        "Haz el curso entero (unas 3,5 h). Si no te da en una sesión, termínalo en la siguiente.",
+        "Apunta en el cuaderno su proceso de diseño paso a paso."
+      ],
+      "resourceIds": [
+        "dom"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Un proceso de diseño de información y soltura en Illustrator."
+    },
+    {
+      "id": "A3-08",
+      "subjectId": "A3",
+      "number": 8,
+      "type": "do",
+      "title": "Kit de estilo",
+      "steps": [
+        "Crea en Illustrator kit-estilo.ai con: paleta (5-6 colores y grises), 2 tipografías, estilos de párrafo (título, entradilla, etiqueta, fuente) y dos mesas de trabajo, web horizontal y redes 4:5.",
+        "Abre en Illustrator el SVG de tu mapa de QGIS, ordena las capas y aplícale tu kit."
+      ],
+      "resourceIds": [
+        "qgisexp"
+      ],
+      "activityCode": "A3.3",
+      "flag": null,
+      "outcome": "Un kit de estilo que dará coherencia a todo tu portfolio."
+    },
+    {
+      "id": "A3-09",
+      "subjectId": "A3",
+      "number": 9,
+      "type": "learn",
+      "title": "Del SIG a la página",
+      "steps": [
+        "Lee en el manual de QGIS cómo exportar composiciones a SVG y PDF manteniendo las capas.",
+        "Revisa tus mapas con la rúbrica de la guía y apunta 3 mejoras concretas."
+      ],
+      "resourceIds": [
+        "qgisexp"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Una lista de mejoras para P2."
+    },
+    {
+      "id": "A3-10",
+      "subjectId": "A3",
+      "number": 10,
+      "type": "do",
+      "title": "P2 · Mapa editorial de Murcia",
+      "steps": [
+        "Elige un ángulo: agua y trasvase, regadío y exportación, o Mar Menor.",
+        "Haz el mapa principal y 2-3 minimapas o gráficos de apoyo, con titular, entradilla, anotaciones y fuente, usando tu kit.",
+        "Saca una versión para redes en 4:5 y publica la entrega en tu web."
+      ],
+      "resourceIds": [
+        "cnig",
+        "crem"
+      ],
+      "activityCode": "A3.4",
+      "flag": "ent",
+      "outcome": "Entrega P2: tu primer mapa de calidad editorial."
+    },
+    {
+      "id": "A4-01",
+      "subjectId": "A4",
+      "number": 1,
+      "type": "learn",
+      "title": "Svelte desde cero",
+      "steps": [
+        "Haz la primera parte del tutorial oficial de Svelte: introducción, reactividad, props, lógica (if, each) y eventos.",
+        "Crea un proyecto con npx sv create a4-web y comprueba que arranca."
+      ],
+      "resourceIds": [
+        "svelte"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Un proyecto Svelte funcionando en tu ordenador."
+    },
+    {
+      "id": "A4-02",
+      "subjectId": "A4",
+      "number": 2,
+      "type": "do",
+      "title": "Barras a mano",
+      "steps": [
+        "Crea BarChart.svelte: un gráfico de barras en SVG a partir de un array, calculando a mano posiciones y alturas.",
+        "Añade ejes y etiquetas, también a mano.",
+        "Apunta qué te ha costado más: eso es lo que D3 te resuelve."
+      ],
+      "resourceIds": [
+        "svelte"
+      ],
+      "activityCode": "A4.1",
+      "flag": null,
+      "outcome": "Entender qué hay debajo de cualquier librería de gráficos."
+    },
+    {
+      "id": "A4-03",
+      "subjectId": "A4",
+      "number": 3,
+      "type": "learn",
+      "title": "Observable Plot",
+      "steps": [
+        "Lee en la documentación de Plot: What is Plot?, Getting started, Marks, Scales y Facets.",
+        "Prueba los ejemplos en un notebook de Observable (gratis) cambiando parámetros."
+      ],
+      "resourceIds": [
+        "plot"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Hacer cualquier gráfico estándar en JavaScript en minutos."
+    },
+    {
+      "id": "A4-04",
+      "subjectId": "A4",
+      "number": 4,
+      "type": "do",
+      "title": "Prototipos en Plot",
+      "steps": [
+        "Rehaz 5 gráficos de tu informe P1 con Observable Plot, en un notebook o dentro de tu proyecto Svelte.",
+        "Añade a uno de ellos facetas (varios gráficos pequeños con la misma escala)."
+      ],
+      "resourceIds": [
+        "plot"
+      ],
+      "activityCode": "A4.2",
+      "flag": null,
+      "outcome": "5 prototipos que podrás convertir en piezas a medida."
+    },
+    {
+      "id": "A4-05",
+      "subjectId": "A4",
+      "number": 5,
+      "type": "learn",
+      "title": "La parte de D3 que importa",
+      "steps": [
+        "Lee la guía de Amelia Wattenberger: qué módulos de D3 usar con un framework y cuáles ignorar.",
+        "Lee en la documentación de D3 las escalas (linear, band, time) y las formas (line, area).",
+        "Lee los principios de Chartability y guarda su lista de comprobación."
+      ],
+      "resourceIds": [
+        "watt",
+        "d3",
+        "chartab"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Usar D3 para los cálculos y dejar que Svelte pinte."
+    },
+    {
+      "id": "A4-06",
+      "subjectId": "A4",
+      "number": 6,
+      "type": "do",
+      "title": "Scatterplot interactivo",
+      "steps": [
+        "Crea Scatter.svelte con escalas de D3, ejes, puntos y un tooltip al pasar el ratón.",
+        "Hazlo responsive para que se adapte al ancho del contenedor (bind:clientWidth).",
+        "Revísalo con la lista de Chartability y corrige al menos 3 cosas: contraste, texto alternativo o uso con teclado."
+      ],
+      "resourceIds": [
+        "d3",
+        "chartab"
+      ],
+      "activityCode": "A4.3",
+      "flag": null,
+      "outcome": "Tu primer gráfico interactivo de nivel profesional."
+    },
+    {
+      "id": "A4-07",
+      "subjectId": "A4",
+      "number": 7,
+      "type": "learn",
+      "title": "Interacción y beeswarm",
+      "steps": [
+        "Tutorial de Svelte: transiciones, animaciones y stores.",
+        "Haz el mini curso gratuito de beeswarm de Newline."
+      ],
+      "resourceIds": [
+        "svelte",
+        "beeswarm"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber animar y usar simulaciones de fuerzas."
+    },
+    {
+      "id": "A4-08",
+      "subjectId": "A4",
+      "number": 8,
+      "type": "do",
+      "title": "Beeswarm",
+      "steps": [
+        "Haz un beeswarm con datos propios, por ejemplo los municipios de España según su renta.",
+        "Añade tooltip y una transición al cambiar de variable."
+      ],
+      "resourceIds": [
+        "beeswarm"
+      ],
+      "activityCode": "A4.4",
+      "flag": null,
+      "outcome": "Un gráfico vistoso para el portfolio."
+    },
+    {
+      "id": "A4-09",
+      "subjectId": "A4",
+      "number": 9,
+      "type": "learn",
+      "title": "Mapas en SVG",
+      "steps": [
+        "Lee la documentación de d3-geo: proyecciones y geoPath.",
+        "Sube tu archivo de Murcia a Mapshaper, simplifícalo al 10-20 % y expórtalo a TopoJSON.",
+        "Apunta cuánto pesaba antes y después."
+      ],
+      "resourceIds": [
+        "d3geo",
+        "mapshaper",
+        "topojson"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Geometrías ligeras listas para la web."
+    },
+    {
+      "id": "A4-10",
+      "subjectId": "A4",
+      "number": 10,
+      "type": "do",
+      "title": "Coroplético web",
+      "steps": [
+        "Crea ChoroplethMap.svelte: carga el TopoJSON, pinta los municipios con d3-geo y colorea con una escala de D3.",
+        "Añade leyenda, tooltip y comportamiento responsive."
+      ],
+      "resourceIds": [
+        "d3geo"
+      ],
+      "activityCode": "A4.5",
+      "flag": null,
+      "outcome": "El mapa de A3 convertido en interactivo."
+    },
+    {
+      "id": "A4-11",
+      "subjectId": "A4",
+      "number": 11,
+      "type": "learn",
+      "title": "Proyecto completo y datos de comercio",
+      "steps": [
+        "Haz el curso Svelte + D3 de freeCodeCamp para ver un proyecto de principio a fin.",
+        "En UN Comtrade aprende a buscar por código arancelario: la piedra natural está en los códigos 2515 (mármol en bruto), 2516 (granito en bruto) y 6802 (piedra trabajada)."
+      ],
+      "resourceIds": [
+        "fcc",
+        "comtrade"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber estructurar un proyecto completo y descargar datos de comercio."
+    },
+    {
+      "id": "A4-12",
+      "subjectId": "A4",
+      "number": 12,
+      "type": "do",
+      "title": "P3 · Datos de la piedra natural",
+      "steps": [
+        "Descarga de UN Comtrade las exportaciones mundiales de los códigos 2515, 2516 y 6802 de los últimos años.",
+        "Analízalas en DuckDB: principales exportadores e importadores, flujos de país a país y peso de España.",
+        "Guarda las consultas y un CSV final con los flujos para el mapa."
+      ],
+      "resourceIds": [
+        "comtrade",
+        "duckdb"
+      ],
+      "activityCode": "A4.6",
+      "flag": null,
+      "outcome": "Datos listos y 3-4 hallazgos que contar."
+    },
+    {
+      "id": "A4-13",
+      "subjectId": "A4",
+      "number": 13,
+      "type": "learn",
+      "title": "Mapas de flujos",
+      "steps": [
+        "Busca en la galería de D3 ejemplos de flujos, arcos y diagramas de cuerdas, y elige un enfoque.",
+        "Lee la introducción de LayerCake por si te ayuda a organizar el gráfico.",
+        "Si te has atascado durante la asignatura, valora el curso de pago de Newline como plan B."
+      ],
+      "resourceIds": [
+        "obsgal",
+        "layercake",
+        "newline"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Un boceto del mapa de flujos decidido."
+    },
+    {
+      "id": "A4-14",
+      "subjectId": "A4",
+      "number": 14,
+      "type": "do",
+      "title": "P3 · Mapa de flujos",
+      "steps": [
+        "Construye el mapa de flujos interactivo: al pasar por un país se resaltan sus rutas.",
+        "Añade un ranking de países y una versión estática para redes.",
+        "Publica en GitHub Pages o Vercel y crea la entrada en tu web."
+      ],
+      "resourceIds": [
+        "layercake"
+      ],
+      "activityCode": "A4.6",
+      "flag": "ent",
+      "outcome": "Entrega P3: una pieza interactiva con tu sello del sector de la piedra."
+    },
+    {
+      "id": "A5-01",
+      "subjectId": "A5",
+      "number": 1,
+      "type": "learn",
+      "title": "Mapas web",
+      "steps": [
+        "Apúntate a Hands-On Mapmaking for Journalism del Knight Center (o a su edición vigente) y haz la introducción y el módulo 1.",
+        "Mira en MapLibre los ejemplos de mostrar un mapa, añadir una capa GeoJSON y mostrar popups."
+      ],
+      "resourceIds": [
+        "knight",
+        "maplibre"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Entender cómo funciona un mapa web por teselas."
+    },
+    {
+      "id": "A5-02",
+      "subjectId": "A5",
+      "number": 2,
+      "type": "do",
+      "title": "Primer mapa web",
+      "steps": [
+        "Crea una página con MapLibre que muestre un mapa base y una capa GeoJSON propia, por ejemplo las estaciones de tren de España.",
+        "Añade un popup con información al hacer clic."
+      ],
+      "resourceIds": [
+        "maplibre"
+      ],
+      "activityCode": "A5.1",
+      "flag": null,
+      "outcome": "Tu primer mapa web interactivo."
+    },
+    {
+      "id": "A5-03",
+      "subjectId": "A5",
+      "number": 3,
+      "type": "learn",
+      "title": "Mapas base propios",
+      "steps": [
+        "Knight Center: módulos 2 y 3.",
+        "Lee en Protomaps qué es un archivo PMTiles y cómo extraer solo la zona que necesitas."
+      ],
+      "resourceIds": [
+        "knight",
+        "protomaps"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Hacer mapas web sin depender de servicios de pago."
+    },
+    {
+      "id": "A5-04",
+      "subjectId": "A5",
+      "number": 4,
+      "type": "do",
+      "title": "Mapa con base propia",
+      "steps": [
+        "Extrae con Protomaps un PMTiles de España o de Murcia.",
+        "Úsalo como mapa base en tu página de MapLibre y adapta el estilo a tu paleta."
+      ],
+      "resourceIds": [
+        "protomaps"
+      ],
+      "activityCode": "A5.1",
+      "flag": null,
+      "outcome": "Un mapa web completamente tuyo y gratuito."
+    },
+    {
+      "id": "A5-05",
+      "subjectId": "A5",
+      "number": 5,
+      "type": "learn",
+      "title": "Rendimiento",
+      "steps": [
+        "Haz el tutorial de Canvas de MDN hasta la parte de dibujar formas.",
+        "Lee la introducción de deck.gl y el ejemplo de ScatterplotLayer sobre MapLibre."
+      ],
+      "resourceIds": [
+        "canvas",
+        "deck"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber cuándo dejar SVG: a partir de unos pocos miles de elementos."
+    },
+    {
+      "id": "A5-06",
+      "subjectId": "A5",
+      "number": 6,
+      "type": "do",
+      "title": "Prueba de rendimiento",
+      "steps": [
+        "Genera 50.000 puntos aleatorios.",
+        "Píntalos en SVG, en canvas y con deck.gl. Mide con las herramientas del navegador cuánto tarda cada uno y cómo responde al hacer zoom.",
+        "Escribe un post corto con los resultados."
+      ],
+      "resourceIds": [
+        "canvas",
+        "deck"
+      ],
+      "activityCode": "A5.2",
+      "flag": null,
+      "outcome": "Un experimento técnico que demuestra perfil de ingeniería."
+    },
+    {
+      "id": "A5-07",
+      "subjectId": "A5",
+      "number": 7,
+      "type": "learn",
+      "title": "Scrollytelling",
+      "steps": [
+        "Lee el README y los ejemplos de Scrollama.",
+        "Clona la plantilla Svelte de The Pudding y arráncala."
+      ],
+      "resourceIds": [
+        "scrollama",
+        "pudstart"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Entender cómo un bloque de texto dispara un cambio en el gráfico."
+    },
+    {
+      "id": "A5-08",
+      "subjectId": "A5",
+      "number": 8,
+      "type": "do",
+      "title": "Prototipo de scroll",
+      "steps": [
+        "Crea una página de 3 pasos: al llegar a cada uno, el mapa hace zoom a una zona y cambia la capa visible.",
+        "Pruébala en el móvil."
+      ],
+      "resourceIds": [
+        "scrollama"
+      ],
+      "activityCode": "A5.3",
+      "flag": null,
+      "outcome": "La mecánica del scrollytelling resuelta."
+    },
+    {
+      "id": "A5-09",
+      "subjectId": "A5",
+      "number": 9,
+      "type": "learn",
+      "title": "Desmontar a The Pudding",
+      "steps": [
+        "Elige 3 piezas de scrollytelling de The Pudding.",
+        "Haz una ficha de cada una en el cuaderno: pregunta, número de pasos, qué cambia en cada paso, cómo se ve en móvil y qué copiarías."
+      ],
+      "resourceIds": [
+        "pudding"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "3 fichas de referencia para P4 y el TFM."
+    },
+    {
+      "id": "A5-10",
+      "subjectId": "A5",
+      "number": 10,
+      "type": "do",
+      "title": "P4 · Guion y datos",
+      "steps": [
+        "Elige tema: Murcia en tren (tiempos de viaje desde Murcia con el GTFS de Renfe) o el Mar Menor (calidad del agua y usos del suelo).",
+        "Escribe el guion: 5-6 pasos, cada uno con su frase y lo que mostrará el mapa.",
+        "Prepara los datos de cada paso."
+      ],
+      "resourceIds": [
+        "renfe",
+        "marmenor"
+      ],
+      "activityCode": "A5.4",
+      "flag": null,
+      "outcome": "Guion cerrado y datos listos."
+    },
+    {
+      "id": "A5-11",
+      "subjectId": "A5",
+      "number": 11,
+      "type": "learn",
+      "title": "Publicar",
+      "steps": [
+        "Knight Center: módulo 4, sobre publicar mapas sin plataformas de terceros.",
+        "Decide dónde publicarás P4 (GitHub Pages o Vercel) y cómo la enlazarás desde tu web."
+      ],
+      "resourceIds": [
+        "knight"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Un plan de publicación claro."
+    },
+    {
+      "id": "A5-12",
+      "subjectId": "A5",
+      "number": 12,
+      "type": "do",
+      "title": "P4 · Scrollytelling",
+      "steps": [
+        "Implementa los 5-6 pasos a partir de tu prototipo.",
+        "Pruébala en móvil y ordenador y corrige lo que falle.",
+        "Publica la pieza y su entrada en tu web, con el análisis en el repo."
+      ],
+      "resourceIds": [
+        "pudstart"
+      ],
+      "activityCode": "A5.4",
+      "flag": "ent",
+      "outcome": "Entrega P4: una pieza de scrollytelling publicada."
+    },
+    {
+      "id": "A6-01",
+      "subjectId": "A6",
+      "number": 1,
+      "type": "learn",
+      "title": "Preparar datos para BI",
+      "steps": [
+        "En Microsoft Learn haz los módulos de introducción a Power BI y de preparar datos.",
+        "Si trabajas en Mac, decide antes cómo vas a usar Power BI (un PC, una máquina virtual o la versión web) o si cambias a Tableau Public."
+      ],
+      "resourceIds": [
+        "mslearn"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Entender el flujo de trabajo de una herramienta de BI."
+    },
+    {
+      "id": "A6-02",
+      "subjectId": "A6",
+      "number": 2,
+      "type": "do",
+      "title": "Power Query",
+      "steps": [
+        "Elige un conjunto de datos con sentido de negocio: pagos con tarjeta del Banco de España, estadísticas de pagos del BCE o ventas abiertas.",
+        "Impórtalo y límpialo con Power Query: tipos de dato, columnas sobrantes, filas inválidas."
+      ],
+      "resourceIds": [
+        "mslearn",
+        "bde"
+      ],
+      "activityCode": "A6.1",
+      "flag": null,
+      "outcome": "Datos limpios dentro de la herramienta de BI."
+    },
+    {
+      "id": "A6-03",
+      "subjectId": "A6",
+      "number": 3,
+      "type": "learn",
+      "title": "Modelado y DAX",
+      "steps": [
+        "Microsoft Learn: módulos de modelado de datos y de DAX.",
+        "Ten abierta la DAX Guide para consultar CALCULATE, SUMX, DATEADD y TOTALYTD."
+      ],
+      "resourceIds": [
+        "mslearn",
+        "dax"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Entender el modelo en estrella y las medidas."
+    },
+    {
+      "id": "A6-04",
+      "subjectId": "A6",
+      "number": 4,
+      "type": "do",
+      "title": "Modelo y medidas",
+      "steps": [
+        "Construye un modelo en estrella: una tabla de hechos, 2-3 dimensiones y una tabla calendario.",
+        "Escribe 10 medidas DAX: total, media, variación interanual, acumulado del año, porcentaje sobre el total y ranking."
+      ],
+      "resourceIds": [
+        "dax"
+      ],
+      "activityCode": "A6.2",
+      "flag": null,
+      "outcome": "Un modelo sólido sobre el que construir el dashboard."
+    },
+    {
+      "id": "A6-05",
+      "subjectId": "A6",
+      "number": 5,
+      "type": "learn",
+      "title": "Diseñar dashboards",
+      "steps": [
+        "Microsoft Learn: módulo de diseño de informes.",
+        "Lee en Dashboard Design Patterns los patrones de estructura de página y de métricas."
+      ],
+      "resourceIds": [
+        "mslearn",
+        "ddp"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Criterio para que un dashboard se entienda sin explicación."
+    },
+    {
+      "id": "A6-06",
+      "subjectId": "A6",
+      "number": 6,
+      "type": "do",
+      "title": "Informe de 3 páginas",
+      "steps": [
+        "Página 1, resumen: 3-4 indicadores clave y su evolución.",
+        "Página 2, detalle: desglose por dimensiones. Página 3, exploración: filtros y tabla.",
+        "Aplica tu paleta y repásalo con tu checklist de A1."
+      ],
+      "resourceIds": [
+        "ddp"
+      ],
+      "activityCode": "A6.3",
+      "flag": null,
+      "outcome": "Un dashboard empresarial completo."
+    },
+    {
+      "id": "A6-07",
+      "subjectId": "A6",
+      "number": 7,
+      "type": "learn",
+      "title": "Dashboards con código",
+      "steps": [
+        "Lee Getting started de Observable Framework y la parte de cargadores de datos con DuckDB."
+      ],
+      "resourceIds": [
+        "obsfw"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Hacer dashboards estáticos y rápidos con código."
+    },
+    {
+      "id": "A6-08",
+      "subjectId": "A6",
+      "number": 8,
+      "type": "do",
+      "title": "Versión con código",
+      "steps": [
+        "Rehaz el mismo dashboard en Observable Framework con Plot y SQL.",
+        "Publícalo gratis en GitHub Pages."
+      ],
+      "resourceIds": [
+        "obsfw"
+      ],
+      "activityCode": "A6.4",
+      "flag": null,
+      "outcome": "El mismo dashboard en dos tecnologías."
+    },
+    {
+      "id": "A6-09",
+      "subjectId": "A6",
+      "number": 9,
+      "type": "learn",
+      "title": "Repaso PL-300",
+      "steps": [
+        "Lee la guía de estudio del PL-300 y marca qué partes dominas y cuáles no.",
+        "Decide si te presentarás al examen; solo compensa si te orientas a puestos de BI."
+      ],
+      "resourceIds": [
+        "pl300"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Saber qué te falta para certificarte, si te interesa."
+    },
+    {
+      "id": "A6-10",
+      "subjectId": "A6",
+      "number": 10,
+      "type": "do",
+      "title": "P5 · Comparativa",
+      "steps": [
+        "Escribe un post en tu web con capturas o un vídeo corto de los dos dashboards.",
+        "Sube el archivo de BI y el proyecto de Framework al repo.",
+        "Cierra con una conclusión: qué herramienta usarías en cada caso y por qué."
+      ],
+      "resourceIds": [
+        "obsfw"
+      ],
+      "activityCode": "A6.5",
+      "flag": "ent",
+      "outcome": "Entrega P5: prueba de que sabes de BI y de dashboards con código."
+    },
+    {
+      "id": "A7-01",
+      "subjectId": "A7",
+      "number": 1,
+      "type": "learn",
+      "title": "Encontrar la historia",
+      "steps": [
+        "Lee en The Data Journalism Handbook los capítulos sobre encontrar historias en datos y verificarlos.",
+        "Haz el módulo 3 del material libre del Knight Center.",
+        "Escribe en el cuaderno 5 tipos de historia con datos (cambio, ranking, contraste, valor atípico, relación) con un ejemplo de cada uno."
+      ],
+      "resourceIds": [
+        "djh",
+        "kcfree"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Un método para pasar de los datos al titular."
+    },
+    {
+      "id": "A7-02",
+      "subjectId": "A7",
+      "number": 2,
+      "type": "do",
+      "title": "Pieza corta",
+      "steps": [
+        "Elige un tema de actualidad con datos públicos.",
+        "Analízalo con DuckDB o Polars, haz un gráfico o mapa y escribe un titular y unas 300 palabras.",
+        "Publícala en tu web y en LinkedIn."
+      ],
+      "resourceIds": [
+        "dw"
+      ],
+      "activityCode": "A7.1",
+      "flag": null,
+      "outcome": "Una pieza corta con formato de medio."
+    },
+    {
+      "id": "A7-03",
+      "subjectId": "A7",
+      "number": 3,
+      "type": "learn",
+      "title": "Narrativa y exploración",
+      "steps": [
+        "Haz el módulo 6 del material del Knight Center (narrativa con datos).",
+        "Explora los datos de los temas del TFM de la guía: comprueba que existen, que se pueden descargar y que cubren lo que necesitas."
+      ],
+      "resourceIds": [
+        "kcfree"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Tema del TFM elegido con datos comprobados."
+    },
+    {
+      "id": "A7-04",
+      "subjectId": "A7",
+      "number": 4,
+      "type": "do",
+      "title": "Anteproyecto del TFM",
+      "steps": [
+        "Escribe una página con: pregunta, hipótesis, fuentes ya localizadas, formatos (web, estático, redes y dashboard opcional), boceto en papel y riesgos.",
+        "Añade un plan B: qué recortas si se alarga."
+      ],
+      "resourceIds": [],
+      "activityCode": "A7.2",
+      "flag": "ent",
+      "outcome": "Entrega A7: el plan de tu TFM."
+    },
+    {
+      "id": "TFM-01",
+      "subjectId": "TFM",
+      "number": 1,
+      "type": "learn",
+      "title": "Arranque",
+      "steps": [
+        "Relee el anteproyecto con la rúbrica de la guía al lado.",
+        "Recorta lo que no quepa y guarda la versión final en la carpeta tfm/ del repo."
+      ],
+      "resourceIds": [],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Alcance cerrado."
+    },
+    {
+      "id": "TFM-02",
+      "subjectId": "TFM",
+      "number": 2,
+      "type": "do",
+      "title": "Datos completos",
+      "steps": [
+        "Descarga todas las fuentes en tfm/datos/raw.",
+        "Escribe un README con el origen, la fecha de descarga y la licencia de cada fuente."
+      ],
+      "resourceIds": [],
+      "activityCode": "TFM",
+      "flag": "hito",
+      "outcome": "Hito: datos completos y documentados."
+    },
+    {
+      "id": "TFM-03",
+      "subjectId": "TFM",
+      "number": 3,
+      "type": "learn",
+      "title": "Limpieza",
+      "steps": [
+        "Crea tfm/analisis.qmd y limpia y une los datos con DuckDB o Polars.",
+        "Documenta cada decisión de limpieza."
+      ],
+      "resourceIds": [
+        "duckdb",
+        "polars",
+        "quarto"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Datos limpios y reproducibles."
+    },
+    {
+      "id": "TFM-04",
+      "subjectId": "TFM",
+      "number": 4,
+      "type": "do",
+      "title": "Exploración",
+      "steps": [
+        "Haz 10-15 gráficos rápidos con Altair o Plot.",
+        "Señala las 2-3 historias más fuertes."
+      ],
+      "resourceIds": [
+        "altair",
+        "plot"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Candidatas a historia."
+    },
+    {
+      "id": "TFM-05",
+      "subjectId": "TFM",
+      "number": 5,
+      "type": "learn",
+      "title": "Análisis definitivo",
+      "steps": [
+        "Calcula las cifras que vas a publicar y compruébalas por dos caminos distintos.",
+        "Trata la incertidumbre: intervalos, tamaños de muestra y limitaciones."
+      ],
+      "resourceIds": [
+        "openintro"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Cifras verificadas."
+    },
+    {
+      "id": "TFM-06",
+      "subjectId": "TFM",
+      "number": 6,
+      "type": "do",
+      "title": "Tesis y titular",
+      "steps": [
+        "Escribe la tesis en 3 frases y un titular provisional.",
+        "Publica el informe de Quarto."
+      ],
+      "resourceIds": [
+        "quarto"
+      ],
+      "activityCode": "TFM",
+      "flag": "hito",
+      "outcome": "Hito: informe de análisis publicado."
+    },
+    {
+      "id": "TFM-07",
+      "subjectId": "TFM",
+      "number": 7,
+      "type": "learn",
+      "title": "Storyboard",
+      "steps": [
+        "Dibuja en papel cada paso de la pieza web, la imagen estática y el carrusel.",
+        "Escribe junto a cada dibujo la frase que lo acompaña."
+      ],
+      "resourceIds": [],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Guion visual completo."
+    },
+    {
+      "id": "TFM-08",
+      "subjectId": "TFM",
+      "number": 8,
+      "type": "do",
+      "title": "Prototipos",
+      "steps": [
+        "Prototipa las vistas clave en Observable Plot con los datos reales.",
+        "Ajusta el storyboard según lo que veas."
+      ],
+      "resourceIds": [
+        "plot"
+      ],
+      "activityCode": "TFM",
+      "flag": "hito",
+      "outcome": "Hito: guion visual validado."
+    },
+    {
+      "id": "TFM-09",
+      "subjectId": "TFM",
+      "number": 9,
+      "type": "learn",
+      "title": "Esqueleto web",
+      "steps": [
+        "Crea el proyecto en Svelte a partir de la plantilla de The Pudding.",
+        "Monta los pasos de scroll con texto provisional."
+      ],
+      "resourceIds": [
+        "svelte",
+        "scrollama"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "La estructura de la pieza funcionando."
+    },
+    {
+      "id": "TFM-10",
+      "subjectId": "TFM",
+      "number": 10,
+      "type": "do",
+      "title": "Visualización principal",
+      "steps": [
+        "Construye la visualización central con D3, MapLibre o deck.gl según tus datos."
+      ],
+      "resourceIds": [
+        "d3",
+        "maplibre",
+        "deck"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "La pieza principal en pie."
+    },
+    {
+      "id": "TFM-11",
+      "subjectId": "TFM",
+      "number": 11,
+      "type": "learn",
+      "title": "Pulido técnico",
+      "steps": [
+        "Interacciones, transiciones y responsive.",
+        "Revisa el rendimiento en el móvil."
+      ],
+      "resourceIds": [
+        "canvas"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Una pieza fluida."
+    },
+    {
+      "id": "TFM-12",
+      "subjectId": "TFM",
+      "number": 12,
+      "type": "do",
+      "title": "Accesibilidad",
+      "steps": [
+        "Pasa la lista de Chartability.",
+        "Corrige contraste, textos alternativos y navegación con teclado."
+      ],
+      "resourceIds": [
+        "chartab"
+      ],
+      "activityCode": "TFM",
+      "flag": "hito",
+      "outcome": "Hito: versión web terminada."
+    },
+    {
+      "id": "TFM-13",
+      "subjectId": "TFM",
+      "number": 13,
+      "type": "learn",
+      "title": "Versión estática",
+      "steps": [
+        "Exporta la vista principal a SVG y dale acabado en Illustrator con tu kit."
+      ],
+      "resourceIds": [
+        "qgisexp"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Imagen principal lista."
+    },
+    {
+      "id": "TFM-14",
+      "subjectId": "TFM",
+      "number": 14,
+      "type": "do",
+      "title": "Redes y dashboard",
+      "steps": [
+        "Prepara un carrusel 4:5 o un GIF.",
+        "Si te da tiempo, un dashboard de exploración en Observable Framework."
+      ],
+      "resourceIds": [
+        "obsfw"
+      ],
+      "activityCode": "TFM",
+      "flag": "hito",
+      "outcome": "Hito: versión estática y redes terminadas."
+    },
+    {
+      "id": "TFM-15",
+      "subjectId": "TFM",
+      "number": 15,
+      "type": "learn",
+      "title": "Texto",
+      "steps": [
+        "Escribe el texto (1.200-2.000 palabras) y la nota metodológica: fuentes, decisiones y limitaciones."
+      ],
+      "resourceIds": [
+        "djh"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Textos completos."
+    },
+    {
+      "id": "TFM-16",
+      "subjectId": "TFM",
+      "number": 16,
+      "type": "do",
+      "title": "Revisión externa",
+      "steps": [
+        "Comparte la pieza en la comunidad de la Data Visualization Society y con 2-3 personas de confianza.",
+        "Reúne el feedback en una lista."
+      ],
+      "resourceIds": [
+        "dvs"
+      ],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "Una lista de correcciones."
+    },
+    {
+      "id": "TFM-17",
+      "subjectId": "TFM",
+      "number": 17,
+      "type": "learn",
+      "title": "Publicación",
+      "steps": [
+        "Aplica las correcciones.",
+        "Publica en tu web, GitHub y LinkedIn."
+      ],
+      "resourceIds": [],
+      "activityCode": null,
+      "flag": null,
+      "outcome": "TFM publicado."
+    },
+    {
+      "id": "TFM-18",
+      "subjectId": "TFM",
+      "number": 18,
+      "type": "do",
+      "title": "Defensa",
+      "steps": [
+        "Graba una presentación de 10 minutos: pregunta, método, hallazgos y decisiones de diseño.",
+        "Súbela junto a la pieza."
+      ],
+      "resourceIds": [],
+      "activityCode": "TFM",
+      "flag": "ent",
+      "outcome": "TFM entregado. Enhorabuena."
+    }
+  ]
+}
