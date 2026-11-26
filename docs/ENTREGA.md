@@ -12,7 +12,9 @@ Checklist viva del entregable. Se actualiza a medida que avanza el proyecto.
   - [x] Subagente **Testing** en `.claude/agents/testing.md`.
   - [x] Directrices que Develop cumple y Testing verifica: `docs/DIRECTRICES.md`.
   - [x] Ciclo Orquestador → Develop → Testing → Develop explicado en `CLAUDE.md`.
-- [ ] **Base de datos gratuita**: Supabase (plan Free). *Pendiente de crear el proyecto.*
+- [x] **Base de datos gratuita**: Supabase (plan Free), proyecto `dataviz-camp`
+      (`gpakpkfrlthgsafeyvhe`, eu-north-1). Tabla `session_progress` creada con
+      RLS activado y tres políticas; confirmación de email desactivada.
 - [ ] **Deploy gratuito en Vercel** (plan Hobby).
 - [ ] **URL de producción pública**: Vercel Authentication desactivado en
       *Settings → Deployment Protection*.
@@ -28,13 +30,13 @@ Checklist viva del entregable. Se actualiza a medida que avanza el proyecto.
 | --- | --- |
 | App en producción | _pendiente_ |
 | Repositorio público | _pendiente_ |
-| Proyecto de Supabase | _pendiente_ |
+| Proyecto de Supabase | https://supabase.com/dashboard/project/gpakpkfrlthgsafeyvhe |
 
 ## 3. Usuario de prueba
 
 | Campo | Valor |
 | --- | --- |
-| Email | _pendiente_ |
+| Email | `demo@dataviz-camp.dev` (pendiente de crear en el panel) |
 | Contraseña | _pendiente (se entrega fuera del repo)_ |
 
 > La contraseña de prueba **no se escribe en este fichero** si el repo es
@@ -65,9 +67,14 @@ _pendiente_
 
 Ninguno de estos los hace un agente: las cuentas son de Carlos.
 
-1. **GitHub**: crear el repo **público** `dataviz-camp` y conectar el remoto.
-2. **Supabase**: crear proyecto en plan Free, copiar URL y claves a `.env.local`.
-3. **Vercel**: importar el repo, añadir las variables de entorno, desplegar.
-4. **Vercel → Settings → Deployment Protection**: desactivar *Vercel
+1. ~~**Supabase**: crear el proyecto en plan Free.~~ Hecho.
+2. ~~Copiar URL y clave publicable a `.env.local`, ejecutar la migración y
+   desactivar la confirmación de email.~~ Hecho.
+3. **Supabase → Authentication → Users → Add user**: crear el usuario de
+   prueba con *Auto Confirm User* marcado. Lleva contraseña, así que lo hace
+   Carlos. ← **siguiente paso pendiente**
+4. **GitHub**: crear el repo **público** `dataviz-camp` y conectar el remoto.
+5. **Vercel**: importar el repo, añadir las variables de entorno, desplegar.
+6. **Vercel → Settings → Deployment Protection**: desactivar *Vercel
    Authentication* y guardar.
-5. Abrir la URL de producción en **incógnito** y confirmar que carga sin login.
+7. Abrir la URL de producción en **incógnito** y confirmar que carga sin login.
