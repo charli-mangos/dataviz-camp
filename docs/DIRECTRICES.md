@@ -83,6 +83,10 @@ un mensaje, no un hueco en blanco.
 
 3.8 Sin bibliotecas de componentes nuevas: Tailwind y HTML semántico.
 
+3.9 El aspecto lo manda **`docs/DISENO.md`**: tokens, componentes y reglas de
+tablet. Es vinculante igual que este fichero. Ningún color, radio ni tipografía
+suelto en un componente: siempre un token.
+
 ## 4. Textos y contenido
 
 4.1 Toda la interfaz en español, con tono cercano y de tú.
