@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
+/*
+ * Sistema de diseño del campus — docs/DISENO.md (vinculante, directriz 3.9).
+ * Referencia: un instrumento, no una web de curso. Papel, tinta, línea de 1 px
+ * y un solo acento. Sin sombras ni degradados (Diseño 1.2).
+ */
+
+/* Color, modo claro (Diseño 2.1) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f4f3f1;
+  --surface: #ffffff;
+  --surface-sunk: #eceae7;
+  --ink: #14130f;
+  --ink-soft: #6b6862;
+  --line: #d6d3cd;
+  --line-strong: #14130f;
+  --accent: #ff4f00;
+
+  /* Sobre el acento se escribe en tinta, no en blanco (Diseño 2.2): el blanco
+     se queda en 3,3:1 y no llega al 4,5:1 de la directriz 3.5. El acento es el
+     mismo en los dos modos, así que este token tampoco cambia. */
+  --on-accent: #14130f;
+
+  /* Lo completado se marca con la tinta, nunca en verde (Diseño 2.3). */
+  --done: var(--ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Modo oscuro (Diseño 2.5): mismo contrato, misma sobriedad. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #121210;
+    --surface: #1a1917;
+    --surface-sunk: #222120;
+    --ink: #f0eeea;
+    --ink-soft: #9a968e;
+    --line: #2e2c29;
+    --line-strong: #f0eeea;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-done: var(--done);
+
+  /* Tipografía (Diseño 2.6): sólo Geist Sans y Geist Mono. */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Etiqueta de instrumento: 11 px, mono, mayúsculas (Diseño 1.5). */
+  --text-label: 11px;
+  --text-label--line-height: 1.3;
+  --tracking-label: 0.08em;
+
+  /* Cifra grande: 36 px, mono, tabular (Diseño 2.6). */
+  --text-figure: 2.25rem;
+  --text-figure--line-height: 1;
+
+  /* Geometría (Diseño 2.7): radio 2 px en bloques, 1 px en las celdas. */
+  --radius-block: 2px;
+  --radius-cell: 1px;
+
+  /* Rejilla de progreso (Diseño 3.5) y barra de progreso (Diseño 3.6). */
+  --spacing-cell: 12px;
+  --spacing-cell-gap: 3px;
+  --spacing-bar: 4px;
+
+  /* Ancho máximo de contenido: 1120 px (Diseño 1.6). */
+  --container-campus: 1120px;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Foco visible siempre, con el acento (directriz 3.4). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

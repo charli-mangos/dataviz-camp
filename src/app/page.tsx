@@ -1,24 +1,40 @@
+import { CampusHeader } from "@/components/campus-header";
+import { NextSessionPanel } from "@/components/next-session-panel";
+import { RecordPanel } from "@/components/record-panel";
+import { SubjectList } from "@/components/subject-list";
+import { campusProgress, getSessions, getSubject, nextSession } from "@/lib/campus";
+
+/**
+ * Inicio: el expediente del alumno, la sesión que toca y las ocho asignaturas.
+ *
+ * Las sesiones hechas de cada persona viven en Supabase y se cablean en el
+ * ciclo 3: hasta entonces el progreso se calcula con la lista vacía.
+ */
+const completedIds: readonly string[] = [];
+
 export default function HomePage() {
+  const progress = campusProgress(completedIds);
+  const next = nextSession(completedIds);
+
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 px-6 py-12 sm:px-10">
-      <p className="text-sm font-medium uppercase tracking-widest text-foreground/60">
-        Campus virtual
-      </p>
+    <main className="mx-auto flex w-full max-w-campus flex-1 flex-col gap-6 px-4 py-8 md:px-6 lg:px-10">
+      <CampusHeader />
 
-      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-        Data Viz Camp
-      </h1>
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <RecordPanel
+          progress={progress}
+          sessions={getSessions()}
+          completedIds={completedIds}
+          nextSessionId={next?.id ?? null}
+        />
 
-      <p className="max-w-prose text-lg leading-relaxed text-foreground/80">
-        Andamiaje listo. Los módulos y lecciones del campus se irán montando
-        paso a paso sobre esta base.
-      </p>
+        <NextSessionPanel
+          session={next}
+          subject={next === null ? null : getSubject(next.subjectId)}
+        />
+      </div>
 
-      <ul className="flex flex-col gap-3 text-base text-foreground/70">
-        <li>Next.js (App Router) + TypeScript + Tailwind</li>
-        <li>Tests con Vitest y Testing Library</li>
-        <li>Diseño táctil, con la tablet como dispositivo principal</li>
-      </ul>
+      <SubjectList completedIds={completedIds} />
     </main>
   );
 }

@@ -20,9 +20,17 @@ entrada. Separar con **línea de 1 px** o con espacio, nunca con una sombra.
 1.3 **Estructura a la vista.** La rejilla y las divisiones se ven. Los bloques
 son rectángulos con borde de 1 px, no tarjetas flotantes.
 
-1.4 **Todo numerado.** Asignaturas (`A4`), sesiones (`07`, `A4-07`), contadores
-(`34/88`). Los números van en monoespaciada y con cifras tabulares, siempre con
-cero delante (`07`, no `7`).
+1.4 **Todo numerado.** Asignaturas (`A4`), sesiones (`07`), contadores
+(`34/88`). Los números van en monoespaciada y con cifras tabulares.
+
+1.4.1 **El cero delante es para los códigos, no para los contadores.** Una
+sesión es `07`, nunca `7`. Un contador se escribe tal cual: `0/88`, `7/14`. Las
+cifras tabulares ya mantienen la columna quieta, y `00/88` se lee como un
+número de serie en vez de como una cuenta. (Aclaración tras el fallo F2 del
+ciclo 1: la redacción anterior no distinguía los dos casos.)
+
+1.4.2 El código de sesión se **muestra** como `A1 · 01`; el identificador del
+dato sigue siendo `A1-01`. Son dos cosas distintas a propósito.
 
 1.5 **Etiquetas de instrumento.** Los rótulos de sección y de campo van en
 MAYÚSCULAS, monoespaciada, 11 px, con `letter-spacing` de 0.08em. El texto de
@@ -51,10 +59,15 @@ Se declaran como variables CSS en `globals.css` y se exponen a Tailwind con
 | `--line` | `#d6d3cd` | bordes y divisiones de 1 px |
 | `--line-strong` | `#14130f` | borde del bloque enfatizado |
 | `--accent` | `#ff4f00` | **el único acento**: lo activo, lo siguiente |
-| `--on-accent` | `#ffffff` | texto sobre el acento |
+| `--on-accent` | `#14130f` | texto sobre el acento (tinta, no blanco: ver 2.2) |
 | `--done` | `#14130f` | lo completado se marca en negro, no en verde |
 
-2.2 **Un acento y sólo uno.** `--accent` se reserva para: la sesión siguiente,
+2.2 **Sobre el acento se escribe en tinta, no en blanco.** `#ffffff` sobre
+`#ff4f00` da 3,3:1 y no llega al 4,5:1 que exige la directriz 3.5; `#14130f`
+sobre el mismo naranja da ~5,7:1. Además es más sobrio. (Lo detectó Develop en
+el ciclo 1 revisando esta misma especificación.)
+
+2.2.1 **Un acento y sólo uno.** `--accent` se reserva para: la sesión siguiente,
 el elemento activo de un filtro, el foco y el botón principal. Si aparece en
 más de dos sitios por pantalla, sobra en uno.
 
@@ -117,6 +130,9 @@ es lo más parecido a un secuenciador): una celda por sesión, 12 × 12 px,
 separación 3 px, radio 1 px. Hecha = `--done`. Pendiente = `--surface-sunk` con
 borde interior. La siguiente sesión = `--accent`. Lleva `aria-label` con el
 recuento, y cada celda su `title` con asignatura y título.
+
+3.5.1 Ese `title` es un extra para ratón y **nunca** guarda información que no
+esté ya visible o en el `aria-label`: en una tablet no se ve (Diseño 4.4).
 
 3.6 **Barra de progreso**: 4 px de alto, fondo `--surface-sunk`, relleno
 `--done`, sin radio. Al lado, siempre, la cifra en mono (`7/14 · 50%`).
