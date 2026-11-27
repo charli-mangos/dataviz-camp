@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   campusProgress,
   getDeliverables,
+  getResourceNames,
   getResources,
   getResourcesByIds,
   getSessions,
@@ -84,6 +85,22 @@ describe("getResourcesByIds", () => {
 
   it("devuelve una lista vacía cuando no se pide ningún id", () => {
     expect(getResourcesByIds([])).toEqual([]);
+  });
+});
+
+describe("getResourceNames", () => {
+  it("indexa el nombre de cada recurso por su id", () => {
+    const names = getResourceNames();
+    const [first] = getResources();
+
+    if (first === undefined) throw new Error("el campus tiene que traer recursos");
+
+    expect(names.size).toBe(getResources().length);
+    expect(names.get(first.id)).toBe(first.name);
+  });
+
+  it("no conoce un id que no es de ningún recurso", () => {
+    expect(getResourceNames().get("no-existe")).toBeUndefined();
   });
 });
 

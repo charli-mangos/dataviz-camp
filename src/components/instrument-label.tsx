@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 export type InstrumentLabelProps = {
   children: ReactNode;
   /** Elemento HTML a usar: encabezado cuando rotula un bloque. */
-  as?: "span" | "p" | "dt" | "h2" | "h3";
+  as?: "span" | "p" | "dt" | "h2" | "h3" | "h4";
   id?: string;
 };
 

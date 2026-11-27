@@ -31,6 +31,16 @@ describe("Inicio", () => {
     ).toBeInTheDocument();
   });
 
+  it("explica cómo funcionan las sesiones, con el texto del artifact", () => {
+    render(<HomePage />);
+
+    expect(
+      screen.getByText(
+        "Cada sesión dura unas 2,5 h. Alterna aprender y practicar, sin fechas: haz las que puedas y márcalas.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("muestra el expediente con las tres cifras del campus", () => {
     render(<HomePage />);
 

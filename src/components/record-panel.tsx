@@ -16,16 +16,27 @@ export type RecordPanelProps = {
 
 const HEADING_ID = "expediente";
 
-type FigureProps = { label: string; value: string };
+type FigureProps = {
+  label: string;
+  value: string;
+  /** Unidad de la cifra, p. ej. `h`: se pinta aparte, no dentro del número. */
+  unit?: string;
+};
 
-function Figure({ label, value }: FigureProps) {
+function Figure({ label, value, unit }: FigureProps) {
   return (
     // Subrejilla: así las cifras comparten línea de base aunque la etiqueta de
     // al lado ocupe dos renglones.
     <div className="grid gap-1 sm:row-span-2 sm:grid-rows-subgrid">
       <InstrumentLabel as="dt">{label}</InstrumentLabel>
-      <dd className="font-mono text-figure font-semibold tabular-nums whitespace-nowrap">
-        {value}
+      <dd className="font-mono text-figure font-semibold whitespace-nowrap">
+        {/* La unidad sale de la cifra: dentro de la monoespaciada tabular el
+            espacio mide lo que un dígito y «220 h» se separaba de más. Aquí va
+            aparte, más pequeña y de peso normal, como lo que es. */}
+        <span className="tabular-nums">{value}</span>
+        {unit === undefined ? null : (
+          <span className="text-2xl font-normal"> {unit}</span>
+        )}
       </dd>
     </div>
   );
@@ -49,7 +60,11 @@ export function RecordPanel({
           label="Sesiones hechas"
           value={`${progress.done}/${progress.total}`}
         />
-        <Figure label="Horas pendientes aprox." value={`${progress.hoursLeft} h`} />
+        <Figure
+          label="Horas pendientes aprox."
+          value={String(progress.hoursLeft)}
+          unit="h"
+        />
         <Figure
           label="Entregas conseguidas"
           value={`${progress.deliverablesDone}/${progress.deliverablesTotal}`}

@@ -101,7 +101,9 @@ a propósito el artifact original.)
 
 - Radio de esquina: **2 px** en bloques y controles. Nada redondeado; las
   píldoras y los círculos no se usan.
-- Borde: siempre **1 px** de `--line`.
+- Borde: siempre **1 px** de `--line`. Las dos excepciones son señales de
+  estado, no decoración: el `:focus-visible` y el resaltado `:target`, que van
+  a 2 px de `--accent`.
 - Espaciado en múltiplos de 4 px. Separación entre bloques: 16 o 24 px.
 
 ## 3. Componentes

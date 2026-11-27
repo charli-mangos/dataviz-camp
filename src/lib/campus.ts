@@ -34,6 +34,11 @@ export type {
 /** Se lee y valida una sola vez: el contenido es estático. */
 const content: CampusContent = loadCampusContent();
 
+/** Índice de nombres de recurso, también una sola vez. */
+const resourceNames: ReadonlyMap<string, string> = new Map(
+  content.resources.map((resource) => [resource.id, resource.name]),
+);
+
 export function getCampusContent(): CampusContent {
   return content;
 }
@@ -60,6 +65,11 @@ export function getSessionsBySubject(subjectId: string): readonly Session[] {
   return content.sessions
     .filter((session) => session.subjectId === subjectId)
     .sort((a, b) => a.number - b.number);
+}
+
+/** Nombre de cada recurso por su id. Para buscar por recurso sin recorrer la lista. */
+export function getResourceNames(): ReadonlyMap<string, string> {
+  return resourceNames;
 }
 
 /** Los recursos de esos ids, en el orden en que llegan. Ignora los desconocidos. */
