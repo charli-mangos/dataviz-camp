@@ -110,7 +110,10 @@ con temario inventado ni con *lorem ipsum* que parezca real, y no edita
 
 - Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 - Vitest + Testing Library (jsdom)
-- Base de datos: Supabase (pendiente de cablear)
+- Base de datos: Supabase (cableada: cuentas y progreso en `session_progress`)
+
+Las variables `NEXT_PUBLIC_*` las sustituye Next **durante la build**, no se
+leen en caliente: en Vercel tienen que estar puestas antes de construir.
 
 ```bash
 npm run dev        # servidor de desarrollo

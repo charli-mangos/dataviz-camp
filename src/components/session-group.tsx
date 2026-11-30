@@ -1,6 +1,7 @@
 import { SessionRow } from "@/components/session-row";
 import type { Session, Subject } from "@/lib/campus";
 import type { ProgressCount } from "@/lib/progress";
+import { WITHOUT_ACCOUNT, type SessionDoneContext } from "@/lib/session-done";
 
 /**
  * Un grupo del listado: una asignatura y sus sesiones visibles.
@@ -15,9 +16,19 @@ export type SessionGroupProps = {
   sessions: readonly Session[];
   /** Progreso de la asignatura completa: `3/14 hechas`. */
   progress: ProgressCount;
+  /**
+   * Qué está hecho y a dónde volver al marcar. Sin él se pinta el grupo como
+   * se ve sin cuenta: nada hecho y las casillas invitando a entrar.
+   */
+  doneContext?: SessionDoneContext;
 };
 
-export function SessionGroup({ subject, sessions, progress }: SessionGroupProps) {
+export function SessionGroup({
+  subject,
+  sessions,
+  progress,
+  doneContext = WITHOUT_ACCOUNT,
+}: SessionGroupProps) {
   const headingId = `grupo-${subject.id}`;
 
   return (
@@ -38,7 +49,7 @@ export function SessionGroup({ subject, sessions, progress }: SessionGroupProps)
 
       <ul className="flex flex-col">
         {sessions.map((session) => (
-          <SessionRow key={session.id} session={session} />
+          <SessionRow key={session.id} session={session} doneContext={doneContext} />
         ))}
       </ul>
     </section>

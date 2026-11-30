@@ -1,8 +1,10 @@
 import { InstrumentLabel } from "@/components/instrument-label";
+import { SessionDoneToggle } from "@/components/session-done-toggle";
 import { SessionMarks } from "@/components/session-marks";
 import { SessionResources } from "@/components/session-resources";
 import type { Session } from "@/lib/campus";
 import { sessionNumber } from "@/lib/session-code";
+import { WITHOUT_ACCOUNT, type SessionDoneContext } from "@/lib/session-done";
 
 /**
  * Una sesión del listado: número, título, marcas y el desplegable con los
@@ -15,21 +17,30 @@ import { sessionNumber } from "@/lib/session-code";
  */
 export type SessionRowProps = {
   session: Session;
+  /**
+   * Qué está hecho, si hay cuenta y a dónde volver al marcar. Sin él, la fila
+   * se pinta como se ve sin cuenta.
+   */
+  doneContext?: SessionDoneContext;
 };
 
-export function SessionRow({ session }: SessionRowProps) {
+export function SessionRow({
+  session,
+  doneContext = WITHOUT_ACCOUNT,
+}: SessionRowProps) {
   return (
     <li
       id={session.id}
       className="scroll-mt-20 border-t border-line target:border-l-2 target:border-l-accent target:pl-2"
     >
       <div className="flex items-start">
-        {/*
-         * Hueco de la casilla de «hecha» (Diseño 3.4): sin cuenta no hay dónde
-         * guardar la marca, así que el control lo cabla el ciclo 3. El hueco se
-         * reserva ya para que la fila no cambie de sitio al añadirlo.
-         */}
-        <div aria-hidden="true" className="size-11 shrink-0" />
+        {/* La casilla de «hecha» (Diseño 3.4), en el hueco de 44 px. */}
+        <SessionDoneToggle
+          session={session}
+          done={doneContext.completed.has(session.id)}
+          signedIn={doneContext.signedIn}
+          returnPath={doneContext.returnPath}
+        />
 
         <details className="group min-w-0 flex-1">
           {/*

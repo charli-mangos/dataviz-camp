@@ -3,13 +3,36 @@ import { describe, expect, it } from "vitest";
 
 import { SessionsListing } from "@/components/sessions-listing";
 import { getSessions, getSubjects } from "@/lib/campus";
+import type { CompletedSessions } from "@/lib/completed-sessions";
 import type { RawSearchParams } from "@/lib/session-filters";
 
 const sessions = getSessions();
 const subjects = getSubjects();
 
-function renderListing(params: RawSearchParams = {}): void {
-  render(<SessionsListing searchParams={params} />);
+const NOTHING_DONE: CompletedSessions = { ids: [], unavailable: false };
+
+type ListingOptions = {
+  signedIn?: boolean;
+  completed?: CompletedSessions;
+};
+
+/** Por defecto, lo que se ve sin cuenta: el temario entero y sin progreso. */
+function renderListing(
+  params: RawSearchParams = {},
+  options: ListingOptions = {},
+): void {
+  render(
+    <SessionsListing
+      searchParams={params}
+      signedIn={options.signedIn ?? false}
+      completed={options.completed ?? NOTHING_DONE}
+    />,
+  );
+}
+
+/** Lo que ve quien ha entrado, con lo que tenga marcado. */
+function withAccount(ids: string[] = []): ListingOptions {
+  return { signedIn: true, completed: { ids, unavailable: false } };
 }
 
 function sessionsOf(subjectId: string): number {
@@ -38,8 +61,14 @@ describe("SessionsListing", () => {
   it("cuenta las hechas sobre el total de cada asignatura", () => {
     renderListing();
 
-    // Sin cuenta todavía no hay nada hecho: el progreso llega en el ciclo 3.
+    // Sin cuenta no hay nada hecho: el campus entero sale pendiente.
     expect(screen.getByText(`0/${sessionsOf("A1")} hechas`)).toBeInTheDocument();
+  });
+
+  it("cuenta lo que la persona lleva hecho de esa asignatura", () => {
+    renderListing({ asignatura: "A1" }, withAccount(["A1-01", "A1-02"]));
+
+    expect(screen.getByText(`2/${sessionsOf("A1")} hechas`)).toBeInTheDocument();
   });
 
   it("filtra por asignatura, como enlaza Inicio", () => {
@@ -113,5 +142,75 @@ describe("SessionsListing", () => {
 
     expect(bar).not.toHaveTextContent(`${sessions.length} sesiones`);
     expect(screen.getByText(`${sessions.length} sesiones`)).toBeInTheDocument();
+  });
+
+  it("filtra las hechas, que ya devuelven algo", () => {
+    renderListing({ estado: "hechas" }, withAccount(["A1-01", "A3-02"]));
+
+    expect(screen.getByText("2 sesiones")).toBeInTheDocument();
+    expect(document.getElementById("A1-01")).not.toBeNull();
+    expect(document.getElementById("A1-02")).toBeNull();
+  });
+
+  it("filtra las pendientes dejando fuera las hechas", () => {
+    renderListing({ estado: "pendientes" }, withAccount(["A1-01"]));
+
+    expect(screen.getByText(`${sessions.length - 1} sesiones`)).toBeInTheDocument();
+    expect(document.getElementById("A1-01")).toBeNull();
+  });
+
+  it("con cuenta, cada sesión visible trae su casilla", () => {
+    renderListing({ q: "codificacion" }, withAccount());
+
+    const marcar = screen.getAllByRole("button", { name: /^Marcar como hecha:/ });
+
+    expect(marcar).toHaveLength(1);
+  });
+
+  it("sin cuenta avisa de que hace falta entrar para marcar", () => {
+    renderListing({ q: "codificacion" });
+
+    expect(screen.getByText(/para marcarlas como\s+hechas hace falta entrar/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Entrar o crear cuenta" }),
+    ).toHaveAttribute("href", "/entrar");
+  });
+
+  it("con cuenta no insiste con el aviso de entrar", () => {
+    renderListing({ q: "codificacion" }, withAccount());
+
+    expect(screen.queryByRole("link", { name: "Entrar o crear cuenta" })).toBeNull();
+  });
+
+  it("si el progreso no se ha podido cargar, el listado se ve igual y avisa", () => {
+    renderListing(
+      { q: "codificacion" },
+      { signedIn: true, completed: { ids: [], unavailable: true } },
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /No se ha podido cargar tu progreso/,
+    );
+    expect(screen.getByText("1 sesión")).toBeInTheDocument();
+  });
+
+  it("avisa cuando el último cambio no se ha guardado", () => {
+    renderListing({ q: "codificacion", aviso: "progreso" }, withAccount());
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /No se ha podido guardar ese cambio/,
+    );
+  });
+
+  it("al marcar se vuelve a la misma URL con sus filtros", () => {
+    renderListing({ asignatura: "A1", tipo: "do" }, withAccount());
+
+    const [boton] = screen.getAllByRole("button", { name: /^Marcar como hecha:/ });
+    const form = boton?.closest("form");
+
+    expect(form).not.toBeNull();
+    expect(new FormData(form as HTMLFormElement).get("volver")).toBe(
+      "/sesiones?asignatura=A1&tipo=do",
+    );
   });
 });

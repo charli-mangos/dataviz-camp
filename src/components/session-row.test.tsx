@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { SessionRow } from "@/components/session-row";
 import type { Session } from "@/lib/campus";
+import type { SessionDoneContext } from "@/lib/session-done";
 
 function makeSession(overrides: Partial<Session> = {}): Session {
   return {
@@ -23,12 +24,24 @@ function makeSession(overrides: Partial<Session> = {}): Session {
   };
 }
 
-function renderRow(overrides: Partial<Session> = {}): void {
+function renderRow(
+  overrides: Partial<Session> = {},
+  doneContext?: SessionDoneContext,
+): void {
   render(
     <ul>
-      <SessionRow session={makeSession(overrides)} />
+      <SessionRow session={makeSession(overrides)} doneContext={doneContext} />
     </ul>,
   );
+}
+
+/** Lo que ve quien ha entrado, con lo que tenga marcado. */
+function signedIn(completedIds: string[] = []): SessionDoneContext {
+  return {
+    completed: new Set(completedIds),
+    signedIn: true,
+    returnPath: "/sesiones?asignatura=A1",
+  };
 }
 
 describe("SessionRow", () => {
@@ -114,5 +127,36 @@ describe("SessionRow", () => {
     expect(
       screen.queryByRole("heading", { level: 4, name: "Al terminar tendrás" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("con cuenta trae su casilla, con el nombre de la sesión", () => {
+    renderRow({}, signedIn());
+
+    expect(
+      screen.getByRole("button", {
+        name: "Marcar como hecha: Primeros gráficos en Datawrapper",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("una sesión ya hecha ofrece desmarcarla", () => {
+    renderRow({}, signedIn(["A1-07"]));
+
+    expect(
+      screen.getByRole("button", {
+        name: "Desmarcar como hecha: Primeros gráficos en Datawrapper",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("sin cuenta no hay casilla: hay un enlace a entrar", () => {
+    renderRow();
+
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(
+      screen.getByRole("link", {
+        name: "Entra para guardar el progreso de: Primeros gráficos en Datawrapper",
+      }),
+    ).toHaveAttribute("href", "/entrar");
   });
 });

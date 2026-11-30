@@ -124,7 +124,8 @@ depende del `hover` (directriz 3.3).
 
 3.4 **Casilla de sesión hecha**: cuadrado de **28 px** dentro de un área
 tocable de **44 × 44 px**, borde 1 px, radio 2 px. Marcada = relleno `--done`
-con una marca blanca. Es el control más usado del campus: tiene que apetecer
+con la marca en `--paper`: en modo oscuro `--done` es claro y una marca blanca
+literal desaparecería. Es la misma lógica que la tinta sobre el acento (2.2). Es el control más usado del campus: tiene que apetecer
 tocarlo y acertarse con el dedo.
 
 3.5 **Rejilla de progreso** (lo de las celdas del artifact, que se queda porque

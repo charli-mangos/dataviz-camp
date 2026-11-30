@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AccountBar } from "@/components/account-bar";
 import { InstrumentLabel } from "@/components/instrument-label";
 import { SessionsListing } from "@/components/sessions-listing";
+import { getAuthState } from "@/lib/auth";
+import { getCompletedSessions } from "@/lib/completed-sessions";
 import type { RawSearchParams } from "@/lib/session-filters";
 
 /**
@@ -29,16 +32,23 @@ type SesionesPageProps = {
 };
 
 export default async function SesionesPage({ searchParams }: SesionesPageProps) {
+  const auth = await getAuthState();
+  const completed = await getCompletedSessions(auth);
+
   return (
     <main className="mx-auto flex w-full max-w-campus flex-1 flex-col gap-6 px-4 py-8 md:px-6 lg:px-10">
       <header className="flex flex-col items-start gap-2 border-b border-line pb-6">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center gap-2 rounded-block border border-line bg-surface px-4 text-sm font-medium text-ink active:bg-ink active:text-paper"
-        >
-          <span aria-hidden="true">←</span>
-          Inicio
-        </Link>
+        <div className="flex w-full flex-wrap items-start justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center gap-2 rounded-block border border-line bg-surface px-4 text-sm font-medium text-ink active:bg-ink active:text-paper"
+          >
+            <span aria-hidden="true">←</span>
+            Inicio
+          </Link>
+
+          <AccountBar user={auth.user} />
+        </div>
 
         <InstrumentLabel>Campus virtual</InstrumentLabel>
 
@@ -49,7 +59,11 @@ export default async function SesionesPage({ searchParams }: SesionesPageProps) 
         </p>
       </header>
 
-      <SessionsListing searchParams={await searchParams} />
+      <SessionsListing
+        searchParams={await searchParams}
+        signedIn={auth.user !== null}
+        completed={completed}
+      />
     </main>
   );
 }

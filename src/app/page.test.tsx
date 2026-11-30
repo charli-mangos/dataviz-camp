@@ -1,11 +1,31 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import HomePage from "@/app/page";
 import { campusProgress, getSessions, getSubjects } from "@/lib/campus";
 import { sessionCode } from "@/lib/session-code";
 
-// La vista arranca sin nada hecho: el progreso del alumno llega en el ciclo 3.
+/*
+ * Ciclo 3: la vista lee de Supabase, así que es asíncrona y la capa de datos
+ * se simula (directriz 6.4). Por defecto se mira el campus sin cuenta, que es
+ * lo que comprobaban estos tests: todo el temario y nada hecho.
+ */
+const mocks = vi.hoisted(() => ({
+  auth: { user: null as { id: string; email: string | null } | null, unavailable: false },
+  completed: { ids: [] as readonly string[], unavailable: false },
+}));
+
+vi.mock("@/lib/auth", () => ({ getAuthState: () => Promise.resolve(mocks.auth) }));
+vi.mock("@/lib/completed-sessions", () => ({
+  getCompletedSessions: () => Promise.resolve(mocks.completed),
+}));
+
+beforeEach(() => {
+  mocks.auth = { user: null, unavailable: false };
+  mocks.completed = { ids: [], unavailable: false };
+});
+
+// Sin cuenta no hay nada hecho y el campus entero sale pendiente.
 const progress = campusProgress([]);
 const firstSession = getSessions()[0];
 const firstSubject = getSubjects()[0];
@@ -15,24 +35,24 @@ if (firstSession === undefined || firstSubject === undefined) {
 }
 
 describe("Inicio", () => {
-  it("muestra el nombre del campus como único encabezado de nivel 1", () => {
-    render(<HomePage />);
+  it("muestra el nombre del campus como único encabezado de nivel 1", async () => {
+    render(await HomePage());
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "DATA VIZ CAMP",
     );
   });
 
-  it("muestra la bajada del máster", () => {
-    render(<HomePage />);
+  it("muestra la bajada del máster", async () => {
+    render(await HomePage());
 
     expect(
       screen.getByText("Máster en visualización y análisis de datos"),
     ).toBeInTheDocument();
   });
 
-  it("explica cómo funcionan las sesiones, con el texto del artifact", () => {
-    render(<HomePage />);
+  it("explica cómo funcionan las sesiones, con el texto del artifact", async () => {
+    render(await HomePage());
 
     expect(
       screen.getByText(
@@ -41,8 +61,8 @@ describe("Inicio", () => {
     ).toBeInTheDocument();
   });
 
-  it("muestra el expediente con las tres cifras del campus", () => {
-    render(<HomePage />);
+  it("muestra el expediente con las tres cifras del campus", async () => {
+    render(await HomePage());
 
     const record = screen.getByRole("region", { name: "Expediente" });
 
@@ -53,8 +73,8 @@ describe("Inicio", () => {
     );
   });
 
-  it("muestra la rejilla de progreso con una celda por sesión", () => {
-    render(<HomePage />);
+  it("muestra la rejilla de progreso con una celda por sesión", async () => {
+    render(await HomePage());
 
     expect(
       screen.getByRole("img", {
@@ -63,8 +83,8 @@ describe("Inicio", () => {
     ).toBeInTheDocument();
   });
 
-  it("propone la primera sesión pendiente con su código y su asignatura", () => {
-    render(<HomePage />);
+  it("propone la primera sesión pendiente con su código y su asignatura", async () => {
+    render(await HomePage());
 
     const next = screen.getByRole("region", { name: "Tu siguiente sesión" });
 
@@ -75,8 +95,8 @@ describe("Inicio", () => {
     ).toBeInTheDocument();
   });
 
-  it("enlaza la siguiente sesión con su sitio en el listado de sesiones", () => {
-    render(<HomePage />);
+  it("enlaza la siguiente sesión con su sitio en el listado de sesiones", async () => {
+    render(await HomePage());
 
     expect(screen.getByRole("link", { name: "Abrir sesión" })).toHaveAttribute(
       "href",
@@ -84,8 +104,8 @@ describe("Inicio", () => {
     );
   });
 
-  it("muestra las ocho asignaturas con su enlace a las sesiones", () => {
-    render(<HomePage />);
+  it("muestra las ocho asignaturas con su enlace a las sesiones", async () => {
+    render(await HomePage());
 
     const subjects = getSubjects();
 
@@ -102,17 +122,94 @@ describe("Inicio", () => {
     }
   });
 
-  it("muestra la barra de progreso de cada asignatura", () => {
-    render(<HomePage />);
+  it("muestra la barra de progreso de cada asignatura", async () => {
+    render(await HomePage());
 
     expect(
       screen.getByRole("progressbar", { name: `Progreso de ${firstSubject.name}` }),
     ).toBeInTheDocument();
   });
 
-  it("muestra la entrega de cada asignatura", () => {
-    render(<HomePage />);
+  it("muestra la entrega de cada asignatura", async () => {
+    render(await HomePage());
 
     expect(screen.getByText(firstSubject.deliverable)).toBeInTheDocument();
+  });
+});
+
+/*
+ * Lo que añade el ciclo 3 a esta pantalla: quién ha entrado, el progreso de
+ * verdad y el aviso cuando Supabase no responde.
+ */
+describe("Inicio con cuenta", () => {
+  const secondSession = getSessions()[1];
+
+  it("sin cuenta ofrece entrar y dice por qué no hay progreso", async () => {
+    render(await HomePage());
+
+    expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute(
+      "href",
+      "/entrar",
+    );
+    expect(screen.getByText("Sin cuenta")).toBeInTheDocument();
+  });
+
+  it("con cuenta enseña el correo y el botón de salir", async () => {
+    mocks.auth = {
+      user: { id: "11111111-1111-4111-8111-111111111111", email: "alumna@ejemplo.es" },
+      unavailable: false,
+    };
+
+    render(await HomePage());
+
+    expect(screen.getByText("alumna@ejemplo.es")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Salir" })).toBeInTheDocument();
+  });
+
+  it("cuenta las sesiones hechas en el expediente y en la rejilla", async () => {
+    mocks.auth = {
+      user: { id: "11111111-1111-4111-8111-111111111111", email: "alumna@ejemplo.es" },
+      unavailable: false,
+    };
+    mocks.completed = { ids: [firstSession.id], unavailable: false };
+
+    const done = campusProgress([firstSession.id]);
+
+    render(await HomePage());
+
+    expect(screen.getByRole("region", { name: "Expediente" })).toHaveTextContent(
+      `1/${done.total}`,
+    );
+    expect(
+      screen.getByRole("img", {
+        name: `Progreso por sesión: 1 de ${done.total} sesiones hechas`,
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("la siguiente sesión avanza a la primera pendiente", async () => {
+    mocks.auth = {
+      user: { id: "11111111-1111-4111-8111-111111111111", email: "alumna@ejemplo.es" },
+      unavailable: false,
+    };
+    mocks.completed = { ids: [firstSession.id], unavailable: false };
+
+    render(await HomePage());
+
+    expect(secondSession).toBeDefined();
+    expect(screen.getByRole("region", { name: "Tu siguiente sesión" })).toHaveTextContent(
+      secondSession?.title ?? "",
+    );
+  });
+
+  it("si Supabase no responde, la pantalla se ve igual y avisa", async () => {
+    mocks.auth = { user: null, unavailable: true };
+    mocks.completed = { ids: [], unavailable: true };
+
+    render(await HomePage());
+
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("DATA VIZ CAMP");
+    expect(screen.getByText(/No se ha podido cargar tu progreso/)).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(getSubjects().length);
   });
 });
