@@ -15,11 +15,18 @@ Checklist viva del entregable. Se actualiza a medida que avanza el proyecto.
 - [x] **Base de datos gratuita**: Supabase (plan Free), proyecto `dataviz-camp`
       (`gpakpkfrlthgsafeyvhe`, eu-north-1). Tabla `session_progress` creada con
       RLS activado y tres políticas; confirmación de email desactivada.
-- [ ] **Deploy gratuito en Vercel** (plan Hobby).
-- [ ] **URL de producción pública**: Vercel Authentication desactivado en
-      *Settings → Deployment Protection*.
-- [ ] **Comprobado en ventana de incógnito** (sin sesión de Vercel).
-- [ ] **Repo de GitHub público** con los `.md` de los agentes visibles.
+- [x] **Deploy gratuito en Vercel** (plan Hobby), proyecto `dataviz-camp`.
+- [x] **URL de producción pública**: responde 200 sin ninguna sesión de
+      Vercel. La protección no estaba activada en esta cuenta; comprobado, no
+      sólo supuesto.
+- [x] **Comprobado sin sesión**: peticiones limpias, sin cookies, desde
+      fuera del navegador. `/`, `/sesiones`, `/entrar` y `/sesiones?asignatura=A3`
+      devuelven 200, con las 88 sesiones en el HTML y el filtro aplicado en
+      servidor.
+- [x] **Repo de GitHub público** con los `.md` de los agentes visibles:
+      comprobado sin login que `CLAUDE.md`, `.claude/agents/develop.md`,
+      `.claude/agents/testing.md` y `docs/DIRECTRICES.md` devuelven 200, y que
+      `.env.local` devuelve 404.
 - [x] **Sin claves de API en el repositorio**: `.env.local` ignorado,
       `.env.example` versionado.
 - [x] La app tiene **login propio** (email y contraseña, Supabase Auth). El
@@ -31,8 +38,8 @@ Checklist viva del entregable. Se actualiza a medida que avanza el proyecto.
 
 | Qué | Dónde |
 | --- | --- |
-| App en producción | _pendiente_ |
-| Repositorio público | _pendiente_ |
+| App en producción | https://dataviz-camp.vercel.app |
+| Repositorio público | https://github.com/charli-mangos/dataviz-camp |
 | Proyecto de Supabase | https://supabase.com/dashboard/project/gpakpkfrlthgsafeyvhe |
 
 ## 3. Usuario de prueba
@@ -75,11 +82,9 @@ Ninguno de estos los hace un agente: las cuentas son de Carlos.
    desactivar la confirmación de email.~~ Hecho.
 3. ~~**Supabase → Authentication → Users → Add user**: crear el usuario de
    prueba con *Auto Confirm User* marcado.~~ Hecho.
-4. **GitHub**: crear el repo **público** `dataviz-camp` y conectar el remoto.
-   ← **siguiente paso pendiente**
-5. **Vercel**: importar el repo y añadir las variables de entorno **antes de
-   la primera build** (las `NEXT_PUBLIC_*` las sustituye Next al construir, no
-   se leen en caliente). Desplegar.
-6. **Vercel → Settings → Deployment Protection**: desactivar *Vercel
-   Authentication* y guardar.
-7. Abrir la URL de producción en **incógnito** y confirmar que carga sin login.
+4. ~~**GitHub**: crear el repo **público** `dataviz-camp`.~~ Hecho.
+5. ~~**Vercel**: importar el repo, variables antes de la build, desplegar.~~ Hecho.
+6. **Vercel → Settings → Deployment Protection**: comprobado que la URL ya
+   es pública. Si en algún momento se activara la protección, hay que
+   desactivarla ahí. ← conviene mirarlo una vez antes de entregar.
+7. ~~Comprobar la URL sin sesión.~~ Hecho, con peticiones sin cookies.
