@@ -31,8 +31,8 @@ Checklist viva del entregable. Se actualiza a medida que avanza el proyecto.
       `.env.example` versionado.
 - [x] La app tiene **login propio** (email y contraseña, Supabase Auth). El
       campus se puede mirar sin cuenta; la cuenta sólo guarda el progreso.
-- [ ] Usuario y contraseña de prueba: creado en el panel. Falta anotar aquí el
-      correo; la contraseña va en el mensaje de entrega, no en el repo.
+- [x] Usuario y contraseña de prueba: `demo@dataviz-camp.dev`. La contraseña
+      va en el mensaje de entrega, **nunca en este repositorio**.
 
 ## 2. Enlaces del entregable
 
@@ -46,11 +46,22 @@ Checklist viva del entregable. Se actualiza a medida que avanza el proyecto.
 
 | Campo | Valor |
 | --- | --- |
-| Email | `demo@dataviz-camp.dev` (pendiente de crear en el panel) |
+| Email | `demo@dataviz-camp.dev` |
 | Contraseña | _pendiente (se entrega fuera del repo)_ |
 
 > La contraseña de prueba **no se escribe en este fichero** si el repo es
 > público: se entrega en el mensaje de la entrega.
+
+## 3.1 Comprobado en producción, a mano
+
+Lo que ningún agente podía verificar, porque a Develop y a Testing se les
+prohibió crear cuentas y entrar con ellas:
+
+- **Registro de punta a punta** desde `/entrar` en la URL de producción: la
+  cuenta se crea y se entra en el momento, sin confirmación por email.
+- **Entrar, marcar una sesión y desmarcarla**, con el progreso sobreviviendo
+  a una recarga: la escritura llega de verdad a `session_progress`.
+- **El campus sin cuenta**, con el temario entero y sin casillas.
 
 ## 4. Las cuatro preguntas
 
