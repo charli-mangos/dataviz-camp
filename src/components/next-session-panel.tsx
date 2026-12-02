@@ -22,7 +22,9 @@ export function NextSessionPanel({ session, subject }: NextSessionPanelProps) {
           Tu siguiente sesión
         </InstrumentLabel>
 
-        <p className="text-lg font-semibold">Has terminado todas las sesiones.</p>
+        <p className="font-serif text-xl font-semibold tracking-tight">
+          Has terminado todas las sesiones.
+        </p>
       </Panel>
     );
   }
@@ -43,7 +45,7 @@ export function NextSessionPanel({ session, subject }: NextSessionPanelProps) {
         <SessionMarks type={session.type} flag={session.flag} />
       </div>
 
-      <h3 className="text-lg font-semibold">{session.title}</h3>
+      <h3 className="font-serif text-xl font-semibold tracking-tight">{session.title}</h3>
 
       {subject !== null ? (
         <p className="text-ink-soft">{subject.name}</p>

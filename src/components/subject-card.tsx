@@ -26,7 +26,7 @@ export function SubjectCard({ subject, progress }: SubjectCardProps) {
           {subject.id}
         </span>
 
-        <h3 id={headingId} className="text-lg font-semibold">
+        <h3 id={headingId} className="font-serif text-xl font-semibold tracking-tight">
           {subject.name}
         </h3>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { CampusHeader } from "@/components/campus-header";
+import { ResourceCharts } from "@/components/resource-charts";
 import { ResourcesLibrary } from "@/components/resources-library";
 import { getAuthState } from "@/lib/auth";
 import { getResources } from "@/lib/campus";
@@ -36,9 +37,11 @@ export default async function RecursosPage({ searchParams }: RecursosPageProps) 
       <CampusHeader
         user={auth.user}
         current="/recursos"
-        title="BIBLIOTECA DE RECURSOS"
+        title="Biblioteca de recursos"
         intro={`${getResources().length} recursos del máster, casi todos gratuitos, con cuántas sesiones usan cada uno.`}
       />
+
+      <ResourceCharts />
 
       <ResourcesLibrary searchParams={await searchParams} />
     </main>

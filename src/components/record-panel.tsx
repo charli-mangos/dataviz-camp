@@ -1,11 +1,11 @@
 import { InstrumentLabel } from "@/components/instrument-label";
 import { Panel } from "@/components/panel";
-import { ProgressGrid } from "@/components/progress-grid";
+import { SessionGridChart } from "@/components/session-grid-chart";
 import type { CampusProgress, Session } from "@/lib/campus";
 
 /**
  * Expediente: las tres cifras grandes del campus (Diseño 2.6) y la rejilla de
- * progreso (Diseño 3.5).
+ * las 88 sesiones (Diseño 3.5 y 5.3.2), con su leyenda y su tabla.
  */
 export type RecordPanelProps = {
   progress: CampusProgress;
@@ -71,15 +71,11 @@ export function RecordPanel({
         />
       </dl>
 
-      <div className="flex flex-col gap-2 border-t border-line pt-4">
-        <InstrumentLabel>Progreso por sesión</InstrumentLabel>
-
-        <ProgressGrid
-          sessions={sessions}
-          completedIds={completedIds}
-          nextSessionId={nextSessionId}
-        />
-      </div>
+      <SessionGridChart
+        sessions={sessions}
+        completedIds={completedIds}
+        nextSessionId={nextSessionId}
+      />
     </Panel>
   );
 }

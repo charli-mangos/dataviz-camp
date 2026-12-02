@@ -25,7 +25,7 @@ type MethodSectionProps = {
 };
 
 const LINK =
-  "inline-flex min-h-11 items-center gap-1 underline underline-offset-4 active:bg-ink active:text-paper";
+  "inline-flex min-h-11 items-center gap-1 text-link underline underline-offset-4 active:bg-ink active:text-paper";
 
 const CODE = "rounded-block border border-line bg-surface-sunk px-1 font-mono";
 
@@ -46,7 +46,7 @@ const BLOCK =
 function MethodSection({ title, id, children }: MethodSectionProps) {
   return (
     <Panel labelledBy={id}>
-      <h2 id={id} className="text-xl font-semibold">
+      <h2 id={id} className="font-serif text-xl font-semibold tracking-tight">
         {title}
       </h2>
 

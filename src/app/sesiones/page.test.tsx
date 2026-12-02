@@ -47,7 +47,7 @@ describe("Sesiones", () => {
     const headings = screen.getAllByRole("heading", { level: 1 });
 
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent("SESIONES");
+    expect(headings[0]).toHaveTextContent("Sesiones");
   });
 
   it("vuelve a Inicio", async () => {

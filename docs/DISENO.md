@@ -218,8 +218,17 @@ líneas de rejilla verticales en gráficos de barras horizontales.
 5.2.7 Leyenda siempre que haya dos series o más. Con una sola, el título la
 nombra y no hay leyenda.
 
-5.2.8 Cada gráfico es **SVG escrito a mano**, generado en servidor, con
-`role="img"` y un `aria-label` que diga qué muestra y el dato principal.
+5.2.8 Cada gráfico se genera en servidor, sin librería, con `role="img"` y un
+`aria-label` que diga qué muestra y el dato principal. Normalmente es **SVG
+escrito a mano**; la rejilla de sesiones (5.3.2) es HTML y vale igual, porque
+cumple lo mismo.
+
+5.2.9 **Ningún texto de un gráfico baja de 11 px renderizados**, que es el
+tamaño más pequeño de la escala (2.6). Si el SVG escala con su ancho, las
+unidades del `viewBox` se eligen para que a 390 px se siga cumpliendo. La
+jerarquía dentro del gráfico se hace con peso y color, no bajando de ese
+suelo: las etiquetas de serie son el mecanismo de 5.2.1 y son justo las que no
+pueden quedarse pequeñas.
 
 ### 5.3 Los gráficos del campus
 

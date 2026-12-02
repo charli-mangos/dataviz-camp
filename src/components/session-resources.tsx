@@ -11,7 +11,7 @@ export type SessionResourcesProps = {
 };
 
 const LINK =
-  "inline-flex min-h-11 items-center gap-1 underline underline-offset-4 active:bg-ink active:text-paper";
+  "inline-flex min-h-11 items-center gap-1 text-link underline underline-offset-4 active:bg-ink active:text-paper";
 
 export function SessionResources({ resourceIds }: SessionResourcesProps) {
   const resources = getResourcesByIds(resourceIds);
@@ -24,7 +24,7 @@ export function SessionResources({ resourceIds }: SessionResourcesProps) {
           href={MASTER_GUIDE_URL}
           target="_blank"
           rel="noopener"
-          className={`${LINK} text-ink`}
+          className={LINK}
         >
           guía
           <span aria-hidden="true">↗</span>

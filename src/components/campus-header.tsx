@@ -42,10 +42,15 @@ export function CampusHeader({
 
       <CampusNav current={current} guideUrl={getGuideUrl()} />
 
+      {/*
+       * Jerarquía de periódico (Diseño 1.5): antetítulo en mono arriba,
+       * titular en serif y en caja normal (Diseño 2.6.1) y entradilla de
+       * 18 px, cortada a 68 caracteres de ancho (Diseño 1.6).
+       */}
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight">{title}</h1>
 
-        <p className="text-ink-soft">{intro}</p>
+        <p className="max-w-[68ch] text-lg text-ink-soft">{intro}</p>
       </div>
     </header>
   );

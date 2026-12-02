@@ -39,7 +39,7 @@ describe("Inicio", () => {
     render(await HomePage());
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "DATA VIZ CAMP",
+      "Data Viz Camp",
     );
   });
 
@@ -208,7 +208,7 @@ describe("Inicio con cuenta", () => {
 
     render(await HomePage());
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("DATA VIZ CAMP");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Data Viz Camp");
     expect(screen.getByText(/No se ha podido cargar tu progreso/)).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(getSubjects().length);
   });

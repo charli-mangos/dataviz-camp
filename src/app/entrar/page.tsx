@@ -38,9 +38,11 @@ export default async function EntrarPage() {
 
         <InstrumentLabel>Campus virtual</InstrumentLabel>
 
-        <h1 className="text-3xl font-semibold tracking-tight">TU CUENTA</h1>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight">
+          Tu cuenta
+        </h1>
 
-        <p className="text-ink-soft">
+        <p className="max-w-[68ch] text-lg text-ink-soft">
           El temario se puede mirar sin cuenta. La cuenta es para guardar qué
           sesiones llevas hechas.
         </p>

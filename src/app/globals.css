@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Sistema de diseño del campus — docs/DISENO.md (vinculante, directriz 3.9).
- * Referencia: un instrumento, no una web de curso. Papel, tinta, línea de 1 px
- * y un solo acento. Sin sombras ni degradados (Diseño 1.2).
+ * Sistema de diseño del campus — docs/DISENO.md v2 (vinculante, directriz 3.9).
+ * Referencia: el diseño editorial de un periódico serio. Papel, tinta, filetes
+ * de 1 px, titulares en serif y gráficos que son contenido. Sin sombras ni
+ * degradados (Diseño 1.2).
  */
 
 /* Color, modo claro (Diseño 2.1) */
@@ -15,27 +16,51 @@
   --ink-soft: #6b6862;
   --line: #d6d3cd;
   --line-strong: #14130f;
-  --accent: #ff4f00;
+  --accent: #eb6834;
 
-  /* Sobre el acento se escribe en tinta, no en blanco (Diseño 2.2): el blanco
-     se queda en 3,3:1 y no llega al 4,5:1 de la directriz 3.5. El acento es el
-     mismo en los dos modos, así que este token tampoco cambia. */
+  /* Sobre el acento se escribe en tinta, no en blanco (Diseño 2.2.1): el
+     blanco se queda en 2,89:1 y no llega al 4,5:1 de la directriz 3.5; la
+     tinta da 5,81. El acento es el mismo en los dos modos. */
   --on-accent: #14130f;
 
-  /* Lo completado se marca con la tinta, nunca en verde (Diseño 2.3). */
-  --done: var(--ink);
+  /* Enlaces en texto corrido: 7,31:1 sobre papel (Diseño 2.1). */
+  --link: #184f95;
+
+  /* Lo completado se pinta en azul, nunca en verde ni en negro (Diseño 2.3). */
+  --done: #2a78d6;
+
+  /*
+   * Paleta de datos (Diseño 5.1). Se asignan en este orden y no se rotan: el
+   * orden es el mecanismo de seguridad para daltonismo (Diseño 5.1.1). Vive
+   * sólo dentro de los gráficos (Diseño 2.4).
+   */
+  --data-1: #2a78d6;
+  --data-2: #eb6834;
+  --data-3: #1baf7a;
+  --data-4: #eda100;
+  --data-5: #e87ba4;
 }
 
 /* Modo oscuro (Diseño 2.5): mismo contrato, misma sobriedad. */
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #121210;
-    --surface: #1a1917;
+    --surface: #1a1a19;
     --surface-sunk: #222120;
     --ink: #f0eeea;
     --ink-soft: #9a968e;
     --line: #2e2c29;
     --line-strong: #f0eeea;
+    --accent: #eb6834;
+    --on-accent: #14130f;
+    --link: #86b6ef;
+    --done: #3987e5;
+
+    --data-1: #3987e5;
+    --data-2: #d95926;
+    --data-3: #199e70;
+    --data-4: #c98500;
+    --data-5: #d55181;
   }
 }
 
@@ -49,13 +74,22 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
   --color-done: var(--done);
 
-  /* Tipografía (Diseño 2.6): sólo Geist Sans y Geist Mono. */
+  /* Los cinco slots de la paleta de datos (Diseño 5.1). */
+  --color-data-1: var(--data-1);
+  --color-data-2: var(--data-2);
+  --color-data-3: var(--data-3);
+  --color-data-4: var(--data-4);
+  --color-data-5: var(--data-5);
+
+  /* Tipografía (Diseño 2.6): serif para titulares, Geist para el resto. */
+  --font-serif: var(--font-source-serif);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Etiqueta de instrumento: 11 px, mono, mayúsculas (Diseño 1.5). */
+  /* Etiqueta de instrumento: 11 px, mono, mayúsculas (Diseño 2.6). */
   --text-label: 11px;
   --text-label--line-height: 1.3;
   --tracking-label: 0.08em;

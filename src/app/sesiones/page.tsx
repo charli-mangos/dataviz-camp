@@ -38,7 +38,7 @@ export default async function SesionesPage({ searchParams }: SesionesPageProps) 
       <CampusHeader
         user={auth.user}
         current="/sesiones"
-        title="SESIONES"
+        title="Sesiones"
         intro="Las sesiones del máster, agrupadas por asignatura y en orden."
       />
 

@@ -98,7 +98,7 @@ export function SessionRow({
                 ¿Dudas sobre el cuaderno, el repo o cómo publicar?{" "}
                 <Link
                   href="/como-trabajar"
-                  className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 active:bg-ink active:text-paper"
+                  className="inline-flex min-h-11 items-center text-link underline underline-offset-4 active:bg-ink active:text-paper"
                 >
                   Cómo trabajar
                 </Link>

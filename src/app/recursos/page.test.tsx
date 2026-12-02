@@ -38,7 +38,7 @@ describe("Recursos", () => {
     const headings = screen.getAllByRole("heading", { level: 1 });
 
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent("BIBLIOTECA DE RECURSOS");
+    expect(headings[0]).toHaveTextContent("Biblioteca de recursos");
   });
 
   it("trae los 62 recursos del campus en la propia página", async () => {

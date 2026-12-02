@@ -27,7 +27,7 @@ export default async function ComoTrabajarPage() {
         user={auth.user}
         current="/como-trabajar"
         eyebrow="Antes de empezar"
-        title="CÓMO TRABAJAR EN EL MÁSTER"
+        title="Cómo trabajar en el máster"
         intro="Cuatro herramientas que aparecen en muchas sesiones. Prepáralas una vez, en tu primera sesión o antes, y el resto irá solo."
       />
 

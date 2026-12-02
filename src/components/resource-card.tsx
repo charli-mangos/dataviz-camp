@@ -40,7 +40,7 @@ export function ResourceCard({ resource, usedBy, kindLabel }: ResourceCardProps)
           href={resource.url}
           target="_blank"
           rel="noopener"
-          className="inline-flex min-h-11 items-center underline underline-offset-4 active:bg-ink active:text-paper"
+          className="inline-flex min-h-11 items-center text-link underline underline-offset-4 active:bg-ink active:text-paper"
         >
           {/* La flecha va dentro del mismo texto: si el nombre ocupa dos
               líneas, no se queda suelta en una columna aparte. */}

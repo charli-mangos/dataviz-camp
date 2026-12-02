@@ -39,7 +39,7 @@ describe("Cómo trabajar", () => {
     const headings = screen.getAllByRole("heading", { level: 1 });
 
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent("CÓMO TRABAJAR EN EL MÁSTER");
+    expect(headings[0]).toHaveTextContent("Cómo trabajar en el máster");
   });
 
   it("trae la entradilla sobre las cuatro herramientas, literal", async () => {

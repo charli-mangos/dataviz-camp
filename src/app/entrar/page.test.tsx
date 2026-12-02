@@ -36,7 +36,7 @@ describe("Tu cuenta", () => {
     const headings = screen.getAllByRole("heading", { level: 1 });
 
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent("TU CUENTA");
+    expect(headings[0]).toHaveTextContent("Tu cuenta");
   });
 
   it("explica que el temario se ve sin cuenta", async () => {
