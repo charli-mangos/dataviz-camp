@@ -70,10 +70,39 @@ Paradigm. Se anotan aquí sólo para no perderlas y para dejar preparado el
 borrador de la tercera, que es la única que sale del trabajo hecho aquí.
 
 **1. ¿Qué integraciones con otros programas has hecho (Holded, WhatsApp
-Business API, A3…)?** — La contesta Carlos: es su experiencia profesional.
+Business API, A3…)?** — Borrador, con lo que hay en los proyectos:
+
+> Holded, A3 y WhatsApp Business API concretamente no, pero sí varias
+> integraciones con servicios de terceros:
+>
+> - **Catastro (Sede Electrónica, servicio WFS INSPIRE)**: importación de
+>   parcelas a partir de la referencia catastral — consulta al servicio,
+>   parseo del XML, geometría guardada en Supabase con su origen y su estado,
+>   y cálculo de superficie con Turf para contrastarla con la declarada.
+>   También importación de planos en DXF y de archivos comprimidos.
+> - **Shopify**: una tienda headless en Next.js contra la **Storefront API**
+>   (GraphQL) y, aparte, un tema propio en Liquid sobre la plataforma.
+> - **Klaviyo**: alta en newsletter con doble opt-in a través de
+>   `kmail-lists`, y avisos de «vuelta al stock» con su API de cliente.
+> - **Google Gemini API**: generación con selección de modelo según el coste
+>   y la tarea, combinada con automatización de navegador en Playwright.
+> - **Correo transaccional por SMTP** con Nodemailer, sobre una autenticación
+>   propia con JWT y contraseñas cifradas.
+> - **Supabase**: autenticación y Postgres con RLS en tres proyectos, uno de
+>   ellos este campus.
+>
+> El patrón se repite: credenciales fuera del repositorio, la llamada aislada
+> en su módulo, validación de lo que entra y un camino previsto para cuando
+> el servicio no responde. Una integración con Holded o A3 es el mismo
+> trabajo con otra documentación delante.
 
 **2. ¿Has publicado apps en las tiendas (App Store / Google Play)? ¿Cuáles?**
-— La contesta Carlos.
+— Borrador:
+
+> No, todavía no he publicado ninguna. Tengo una app móvil en desarrollo con
+> React Native y Expo, con Supabase detrás, pero no he llegado a pasar por el
+> proceso de ficha, revisión y firma. Sé que es largo y que da bastantes
+> sorpresas, y es justo la parte que me falta por hacer de principio a fin.
 
 **3. ¿Qué sistemas de agentes has montado?** — Borrador, a partir de este
 proyecto:
@@ -97,8 +126,35 @@ proyecto:
 > los ciclos: https://github.com/charli-mangos/dataviz-camp
 
 **4. ¿Cómo le dirías a un cliente que lo que pide no entra en lo contratado?**
-— La contesta Carlos: es su trato con clientes. (Si quiere, se redacta junto,
-pero la postura tiene que ser suya.)
+— Borrador, a partir de cómo lo plantea Carlos:
+
+> Primero lo compruebo. Antes de decirle nada, me aseguro de que lo que pide
+> se sale de verdad de lo contratado, releyendo el alcance; si me he
+> equivocado y sí entraba, el problema es mío y lo hago.
+>
+> Confirmado, lo comunico en cuanto lo sé, no al final. Cuanto más tarde,
+> peor: si ya hay trabajo hecho encima, la conversación pasa de ser un ajuste
+> a parecer una factura sorpresa.
+>
+> Y lo planteo explicando, no cerrando la puerta: qué es exactamente lo que se
+> contrató, por qué lo que pide queda fuera, y qué opciones hay. Si la empresa
+> contempla alternativas —entrar en una segunda fase, cambiarlo por algo del
+> alcance que importe menos, presupuestarlo aparte— se las pongo encima de la
+> mesa. Lo que no hago es decir sólo «no entra» y dejarlo ahí.
+>
+> Con lo pequeño, lo que cuesta diez minutos, no decido yo solo: lo consulto
+> con el equipo, porque regalar trabajo es una decisión de la empresa y no
+> mía. Lo normal es que se haga y se anote, para que quede registrado aunque
+> no se facture.
+>
+> Lo que he aprendido es que casi siempre el problema aparece antes del
+> conflicto. Lo típico es un cliente que da por hecho un montón de cosas
+> porque «entran dentro de hacer una web». Me ha pasado, y el error era mío
+> por no haber delimitado bien en el contrato qué se entregaba. Desde
+> entonces le doy mucha importancia a dejar el alcance por escrito, con lo
+> que incluye y lo que no, antes de empezar: evita el 90 % de estas
+> conversaciones, y la que llega se resuelve señalando un documento en vez de
+> discutiendo de memoria.
 
 **¿Algo más que quieras contarnos?** (opcional) — Buen sitio para el enlace de
 la app y el repo.
