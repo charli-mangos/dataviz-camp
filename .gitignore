@@ -49,3 +49,7 @@ next-env.d.ts
 .idea/
 .vscode/
 *.swp
+
+# Respuestas al formulario de la prueba: material de candidatura,
+# no documentación del proyecto. No va al repositorio público.
+/respuestas-formulario.md
