@@ -84,8 +84,6 @@ Business API, A3…)?** — Borrador, con lo que hay en los proyectos:
 >   (GraphQL) y, aparte, un tema propio en Liquid sobre la plataforma.
 > - **Klaviyo**: alta en newsletter con doble opt-in a través de
 >   `kmail-lists`, y avisos de «vuelta al stock» con su API de cliente.
-> - **Google Gemini API**: generación con selección de modelo según el coste
->   y la tarea, combinada con automatización de navegador en Playwright.
 > - **Correo transaccional por SMTP** con Nodemailer, sobre una autenticación
 >   propia con JWT y contraseñas cifradas.
 > - **Supabase**: autenticación y Postgres con RLS en tres proyectos, uno de
@@ -104,26 +102,50 @@ Business API, A3…)?** — Borrador, con lo que hay en los proyectos:
 > proceso de ficha, revisión y firma. Sé que es largo y que da bastantes
 > sorpresas, y es justo la parte que me falta por hacer de principio a fin.
 
-**3. ¿Qué sistemas de agentes has montado?** — Borrador, a partir de este
-proyecto:
+**3. ¿Qué sistemas de agentes has montado?** — Borrador:
 
-> Un equipo de tres agentes de Claude Code sobre un campus virtual en Next.js
-> y Supabase: un **orquestador** que reparte el trabajo y hace los commits, un
-> agente **develop** que programa y otro de **testing** que verifica contra un
-> documento de directrices numeradas y sólo puede escribir ficheros de test —
-> tiene prohibido tocar código de producto, incluso para un arreglo de una
-> línea. Nada se cierra sin su aprobación.
+> Varios, y todos alrededor de la misma idea: **lo que hace que un agente
+> trabaje bien no es el prompt, es el entorno**. La ventana de contexto se
+> llena rápido y el rendimiento cae con ella, así que lo que monto son arneses
+> que gestionan ese recurso: el repositorio es el sistema, el estado vive en
+> disco y nadie aprueba su propio trabajo.
 >
-> En cinco ciclos encontró cosas que no se ven mirando la pantalla: una
-> pantalla que parecía perfecta pero no funcionaba sin JavaScript porque el
-> servidor mandaba el contenido dentro de un `<div hidden>`; un `try/catch`
-> que faltaba, justificado leyendo el código de la librería instalada; y una
-> justificación falsa de develop, que alegó una restricción que no existía.
-> Dos de los rechazos salieron de reglas ambiguas de la propia
-> especificación, no del código.
+> **Una plantilla de arnés reutilizable** para Claude Code, con tres agentes:
+> un *leader* que planifica y delega sin tocar código de producción, un
+> *implementer* que hace una sola feature y un *reviewer* que juzga el diff en
+> contexto nuevo. Las piezas que lo sostienen: un `CHECKPOINTS.md` con las
+> puertas que definen «hecho» (verificación en verde, tests que fallaban antes
+> y pasan después, lint y typecheck), un `feature_list.json` como cola de
+> trabajo, hooks que pasan el lint a lo que se acaba de tocar y que impiden
+> cerrar con dos features a medias, y un detalle que marca la diferencia: **el
+> código no circula por el chat**, los agentes se pasan referencias a ficheros
+> en `progress/`. Así el contexto no se llena de diffs y el trabajo queda
+> auditable.
 >
-> El repositorio está abierto, con los `.md` de los agentes y el historial de
-> los ciclos: https://github.com/charli-mangos/dataviz-camp
+> **Ese arnés aplicado a proyectos reales**: mi portfolio (Astro, ~350
+> commits) y una aplicación de gestión agrícola en Next.js y Supabase que
+> importa parcelas del Catastro.
+>
+> **El campus de este ejercicio**, con el reparto orquestador / develop /
+> testing y un documento de directrices numeradas que testing cita por número
+> al rechazar.
+>
+> Dos cosas que he aprendido montándolos. La primera: **las instrucciones son
+> un mapa, no un manual** — en vez de volcar todas las reglas de golpe, doy
+> punteros y que el agente abra sólo lo que necesita. La segunda: **hay que
+> decidir qué documento manda cuando dos se contradicen**. En uno de mis
+> proyectos la regla es explícita: si el documento de diseño y el de
+> decisiones no coinciden, gana el de decisiones, porque el de diseño arrastra
+> cosas que el código ya desmintió.
+>
+> Y lo que más valor ha dado en la práctica no es que los agentes escriban
+> código: es que **uno de ellos sólo pueda decir que no**. En el campus de
+> este ejercicio, testing encontró una pantalla que se veía perfecta y no
+> funcionaba sin JavaScript, un `try/catch` que faltaba —justificándolo con el
+> código de la librería instalada— y una justificación falsa del agente que
+> programa. Nada de eso sale en una captura de pantalla.
+>
+> El código está abierto: https://github.com/charli-mangos/dataviz-camp
 
 **4. ¿Cómo le dirías a un cliente que lo que pide no entra en lo contratado?**
 — Borrador, a partir de cómo lo plantea Carlos:
