@@ -31,6 +31,12 @@ export const SESSION_FLAGS = ["ent", "hito"] as const;
 /** `ent` = entrega de la asignatura, `hito` = hito del TFM. */
 export type SessionFlag = (typeof SESSION_FLAGS)[number];
 
+/**
+ * Nombre visible de cada tipo de recurso (`Lectura`, `Curso`…). Lo trae el
+ * propio contenido para no reescribir las etiquetas en la interfaz.
+ */
+export type ResourceKindLabels = Readonly<Record<ResourceKind, string>>;
+
 export type Subject = {
   id: string;
   name: string;
@@ -61,6 +67,18 @@ export type Session = {
 };
 
 export type CampusContent = {
+  /**
+   * URL de la «guía del máster», el otro artifact de Carlos (clave `guia` del
+   * JSON). Obligatoria: si faltara, el enlace de la navegación desaparecería
+   * sin que nadie se entere, y el cargador no se calla nada (directriz 5.2).
+   */
+  guideUrl: string;
+  /**
+   * Etiquetas de los tipos de recurso (clave `tiposDeRecurso` del JSON).
+   * Obligatorias, y las cinco: si faltaran, la biblioteca y la barra de filtros
+   * enseñarían el valor crudo del dato (`lectura` en vez de `Lectura`).
+   */
+  resourceKindLabels: ResourceKindLabels;
   subjects: Subject[];
   resources: Resource[];
   sessions: Session[];
@@ -120,6 +138,22 @@ function nullableLiteral<T extends string>(
   return value === null ? null : literal(value, allowed, where);
 }
 
+/**
+ * Las cinco etiquetas de tipo de recurso. Se escriben una a una para que el
+ * tipo salga de la validación y no de una conversión (directriz 2.1).
+ */
+function parseResourceKindLabels(value: unknown, where: string): ResourceKindLabels {
+  const raw = record(value, where);
+
+  return {
+    lectura: text(raw.lectura, `${where}.lectura`),
+    curso: text(raw.curso, `${where}.curso`),
+    herramienta: text(raw.herramienta, `${where}.herramienta`),
+    datos: text(raw.datos, `${where}.datos`),
+    comunidad: text(raw.comunidad, `${where}.comunidad`),
+  };
+}
+
 function parseSubject(value: unknown, where: string): Subject {
   const raw = record(value, where);
   return {
@@ -162,6 +196,8 @@ function parseSession(value: unknown, where: string): Session {
 export function parseCampusContent(value: unknown): CampusContent {
   const raw = record(value, "la raíz");
   return {
+    guideUrl: text(raw.guia, "guia"),
+    resourceKindLabels: parseResourceKindLabels(raw.tiposDeRecurso, "tiposDeRecurso"),
     subjects: list(raw.subjects, "subjects").map((item, index) =>
       parseSubject(item, `subjects[${index}]`),
     ),

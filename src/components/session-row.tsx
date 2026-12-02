@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { InstrumentLabel } from "@/components/instrument-label";
 import { SessionDoneToggle } from "@/components/session-done-toggle";
 import { SessionMarks } from "@/components/session-marks";
@@ -89,6 +91,18 @@ export function SessionRow({
                   <p>{session.outcome}</p>
                 </div>
               ) : null}
+
+              {/* La línea de ayuda del artifact original, que allí apuntaba a
+                  `#metodo` y aquí a la vista de «Cómo trabajar». */}
+              <p className="text-ink-soft">
+                ¿Dudas sobre el cuaderno, el repo o cómo publicar?{" "}
+                <Link
+                  href="/como-trabajar"
+                  className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 active:bg-ink active:text-paper"
+                >
+                  Cómo trabajar
+                </Link>
+              </p>
             </div>
 
             <div className="flex flex-col gap-2">

@@ -1,3 +1,4 @@
+// Agente Testing · no modificar sin autorización del Orquestador.
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 

@@ -1,6 +1,4 @@
-import type { ReactNode } from "react";
-
-import { InstrumentLabel } from "@/components/instrument-label";
+import { FilterGroup } from "@/components/filter-group";
 import { SessionFilterLink } from "@/components/session-filter-link";
 import { SessionSearchForm } from "@/components/session-search-form";
 import type { Subject } from "@/lib/campus";
@@ -23,23 +21,6 @@ export type SessionFilterBarProps = {
   subjects: readonly Subject[];
   filters: SessionFilters;
 };
-
-type FilterGroupProps = {
-  label: string;
-  children: ReactNode;
-};
-
-/** Un grupo de la barra: su rótulo de instrumento (Diseño 1.5) y sus controles. */
-function FilterGroup({ label, children }: FilterGroupProps) {
-  return (
-    <div className="flex shrink-0 flex-col gap-2 border-l border-line pl-4 first:border-l-0 first:pl-0">
-      <InstrumentLabel>{label}</InstrumentLabel>
-
-      {/* 8 px de separación entre controles contiguos (Diseño 4.3). */}
-      <div className="flex items-center gap-2">{children}</div>
-    </div>
-  );
-}
 
 export function SessionFilterBar({ subjects, filters }: SessionFilterBarProps) {
   return (

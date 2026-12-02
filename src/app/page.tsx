@@ -26,7 +26,12 @@ export default async function HomePage() {
 
   return (
     <main className="mx-auto flex w-full max-w-campus flex-1 flex-col gap-6 px-4 py-8 md:px-6 lg:px-10">
-      <CampusHeader user={auth.user} />
+      <CampusHeader
+        user={auth.user}
+        current="/"
+        title="DATA VIZ CAMP"
+        intro="Máster en visualización y análisis de datos"
+      />
 
       {/* La frase de arranque del artifact original, literal. */}
       <p className="text-ink-soft">

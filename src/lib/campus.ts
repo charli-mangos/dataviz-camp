@@ -9,6 +9,8 @@ import {
   loadCampusContent,
   type CampusContent,
   type Resource,
+  type ResourceKind,
+  type ResourceKindLabels,
   type Session,
   type Subject,
 } from "@/lib/campus-content";
@@ -25,6 +27,7 @@ export type {
   Resource,
   ResourceCost,
   ResourceKind,
+  ResourceKindLabels,
   Session,
   SessionFlag,
   SessionType,
@@ -41,6 +44,30 @@ const resourceNames: ReadonlyMap<string, string> = new Map(
 
 export function getCampusContent(): CampusContent {
   return content;
+}
+
+/**
+ * URL de la guía del máster. Sale de la clave `guia` de `content/campus.json`:
+ * la navegación la enlaza desde ahí y no desde una constante escrita a mano.
+ *
+ * El cargador la exige, así que aquí siempre hay una: si faltara en el
+ * contenido, el fallo salta al leer el fichero y no en pantalla.
+ */
+export function getGuideUrl(): string {
+  return content.guideUrl;
+}
+
+/** Etiqueta visible de un tipo de recurso (`lectura` → `Lectura`). */
+export function getResourceKindLabel(kind: ResourceKind): string {
+  return content.resourceKindLabels[kind];
+}
+
+/**
+ * Las cinco etiquetas de tipo de recurso. Para la barra de filtros y las
+ * tarjetas de la biblioteca, que las necesitan todas.
+ */
+export function getResourceKindLabels(): ResourceKindLabels {
+  return content.resourceKindLabels;
 }
 
 export function getSubjects(): readonly Subject[] {

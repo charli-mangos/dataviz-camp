@@ -1,3 +1,4 @@
+// Agente Testing · no modificar sin autorización del Orquestador.
 import { describe, expect, it } from "vitest";
 
 import {

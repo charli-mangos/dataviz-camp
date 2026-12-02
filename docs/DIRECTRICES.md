@@ -51,6 +51,11 @@ exportados en `PascalCase`.
 2.7 Un fichero, una responsabilidad. Si un componente pasa de ~150 líneas o
 mezcla datos y presentación, se parte.
 
+2.7.1 Excepción: un componente que es **sólo prosa** del material del campus
+(una vista de contenido literal) puede pasar de 150 líneas. Partir un texto
+seguido por criterios inventados lo empeora. La regla apunta a la lógica
+mezclada con presentación, no a la longitud por sí sola.
+
 2.8 Next.js 16 cambia APIs respecto a versiones anteriores. Antes de usar una
 API del framework que no esté ya en el código, se consulta
 `node_modules/next/dist/docs/`.

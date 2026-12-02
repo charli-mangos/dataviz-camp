@@ -13,6 +13,13 @@
  */
 
 import { SESSION_TYPES, type Session, type SessionType } from "@/lib/campus-content";
+import {
+  firstParam,
+  paramOption,
+  type RawSearchParams,
+} from "@/lib/search-params";
+
+export type { RawSearchParams } from "@/lib/search-params";
 
 export const SESSION_STATUSES = ["pendientes", "hechas"] as const;
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
@@ -49,20 +56,6 @@ export const FILTER_PARAM = {
 /** Valor del conmutador de entregas en la URL: `?entregas=1`. */
 const DELIVERABLES_ON = "1";
 
-/** Lo que llega en `searchParams`: un valor, varios o ninguno. */
-export type RawSearchParams = Record<string, string | string[] | undefined>;
-
-/** Primer valor del parámetro: un `?tipo=do&tipo=learn` se queda en el primero. */
-function first(value: string | string[] | undefined): string | null {
-  if (Array.isArray(value)) return value[0] ?? null;
-  return value ?? null;
-}
-
-/** El valor si está entre los permitidos; si no, `null`: lo desconocido se ignora. */
-function option<T extends string>(value: string | null, allowed: readonly T[]): T | null {
-  return allowed.find((candidate) => candidate === value) ?? null;
-}
-
 /**
  * Lee los filtros de la URL. Un valor desconocido (una asignatura que no
  * existe, un tipo inventado) se ignora como si no estuviera.
@@ -72,11 +65,11 @@ export function parseSessionFilters(
   subjectIds: readonly string[],
 ): SessionFilters {
   return {
-    subjectId: option(first(params[FILTER_PARAM.subject]), subjectIds),
-    type: option(first(params[FILTER_PARAM.type]), SESSION_TYPES),
-    status: option(first(params[FILTER_PARAM.status]), SESSION_STATUSES),
-    deliverablesOnly: first(params[FILTER_PARAM.deliverables]) === DELIVERABLES_ON,
-    query: (first(params[FILTER_PARAM.query]) ?? "").trim(),
+    subjectId: paramOption(firstParam(params[FILTER_PARAM.subject]), subjectIds),
+    type: paramOption(firstParam(params[FILTER_PARAM.type]), SESSION_TYPES),
+    status: paramOption(firstParam(params[FILTER_PARAM.status]), SESSION_STATUSES),
+    deliverablesOnly: firstParam(params[FILTER_PARAM.deliverables]) === DELIVERABLES_ON,
+    query: (firstParam(params[FILTER_PARAM.query]) ?? "").trim(),
   };
 }
 

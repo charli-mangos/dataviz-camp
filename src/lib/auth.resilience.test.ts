@@ -1,3 +1,4 @@
+// Agente Testing · no modificar sin autorización del Orquestador.
 import { describe, expect, it, vi } from "vitest";
 
 import { readAuthState } from "@/lib/auth";

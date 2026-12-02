@@ -65,24 +65,99 @@ prohibió crear cuentas y entrar con ellas:
 
 ## 4. Las cuatro preguntas
 
-> Falta confirmar el enunciado literal de las cuatro preguntas de la prueba.
-> Mientras tanto, estos son los huecos previstos.
+> Falta confirmar el enunciado literal. Estas son las respuestas al enunciado
+> previsto; si las preguntas reales difieren, el contenido se reaprovecha.
 
 **1. ¿Cómo has organizado los agentes y por qué?**
 
-_pendiente_
+Tres papeles con límites estrictos, no tres nombres distintos para lo mismo.
+
+- **Orquestador** (`CLAUDE.md`): habla con la persona, decide el alcance, parte
+  el trabajo en tareas verificables, resuelve las dudas de especificación y
+  hace los commits. **No escribe código de producto.**
+- **Develop** (`.claude/agents/develop.md`): implementa una tarea concreta.
+  No decide alcance, no inventa contenido, no hace commits, no instala
+  dependencias sin permiso y no silencia el linter para que pase el check.
+- **Testing** (`.claude/agents/testing.md`): verifica. **Sólo puede escribir
+  ficheros de test**; tiene prohibido tocar código de producto, incluso para
+  un arreglo de una línea. Si lo arregla él, el ciclo se rompe y nadie aprende.
+
+La pieza que hace que esto funcione no es ninguno de los tres: es
+`docs/DIRECTRICES.md`, el contrato que Develop cumple y Testing verifica, con
+las reglas numeradas para poder citarlas (`Directriz 3.2`). Un fallo que no se
+puede anclar a una regla concreta no es un fallo: es una opinión, y va aparte.
 
 **2. ¿Cómo se comunican entre ellos y cómo se resuelven los fallos?**
 
-_pendiente_
+No se hablan entre sí: todo pasa por el Orquestador, que es quien tiene el
+contexto. Testing arranca en frío en cada revisión, así que recibe por escrito
+qué se pidió, qué ficheros se tocaron y qué dice Develop haber hecho — y se le
+exige que no se fíe de ese resumen.
 
-**3. ¿Qué decisiones técnicas has tomado (base de datos, deploy) y por qué?**
+El ciclo es Orquestador → Develop → Testing → (si hay fallos) → Develop, hasta
+`APROBADO`, con un máximo de tres vueltas antes de que el Orquestador pare y
+pregunte. Testing responde siempre con un veredicto en la primera línea y los
+fallos numerados: severidad, regla citada, `fichero:línea`, cómo reproducirlo y
+qué se espera.
 
-_pendiente_
+Funcionó de verdad, y se ve en el historial de commits:
+
+- **Ciclo 1**: Testing rechazó por contraste — blanco sobre el acento daba
+  3,30:1 medido en el navegador, bajo el 4,5:1 exigido. Lo había señalado antes
+  el propio Develop como fallo **de la especificación**, sin desviarse por su
+  cuenta. El Orquestador corrigió el documento y Develop el código.
+- **Ciclo 2**: la pantalla de Sesiones se veía perfecta en una captura y estaba
+  rota: el servidor mandaba las 88 filas dentro de un `<div hidden>` que sólo
+  destapaba un script, así que sin JavaScript no se veía nada. Salió de
+  `cacheComponents`, que trae el scaffold de Next 16.
+- **Ciclo 3**: Testing rechazó por un `try/catch` que faltaba, leyendo el código
+  de `@supabase/auth-js` para demostrar que `getUser()` relanza lo que no es un
+  `AuthError`. De esa corrección salieron dos decisiones más.
+- **Ciclo 4**: Develop justificó una decisión alegando que un fichero de test
+  era ajeno; Testing comprobó que era suyo. La justificación era falsa.
+
+Dos cosas que se corrigieron en el proceso, no en el código: se exigió a
+Develop separar en sus informes **lo que ha visto funcionar de lo que deduce**,
+y se marcaron los ficheros de test de Testing con una primera línea que dice de
+quién son, porque Develop señaló con razón que no había forma de saberlo.
+
+**3. ¿Qué decisiones técnicas has tomado y por qué?**
+
+- **Next.js 16 (App Router) + TypeScript + Tailwind 4**, Server Components por
+  defecto. En toda la app hay **un solo `"use client"`**.
+- **Supabase** sobre Firebase: Postgres de verdad, auth incluida, RLS para que
+  cada persona sólo vea lo suyo y el esquema versionado como SQL en el repo.
+- **El temario es estático y vive en el repo**, no en la base de datos: no
+  cambia por persona y, si el proyecto Free se pausa por inactividad, el campus
+  sigue navegable. En Supabase va sólo lo de cada uno: la cuenta y su progreso.
+- **Todo funciona sin JavaScript**: filtros como enlaces, búsqueda con `<form
+  method="get">`, y login, registro y marcado con Server Actions. Se verifica
+  con `curl` contra la build de producción en cada ciclo.
+- **Si Supabase no responde, el campus se ve igual**, sin progreso y con aviso.
+  Lo que no se disimula es la configuración rota: si falta una variable, el
+  error se relanza nombrándola.
+- **Diseño sobrio** inspirado en Teenage Engineering: papel, tinta y un solo
+  acento; un sistema propio en `docs/DISENO.md`, vinculante y citable.
+- **Tablet como dispositivo principal**: 1024×768 primero, 44 px de objetivo
+  táctil con 8 px de separación, y nada que dependa del `hover`.
 
 **4. ¿Qué harías distinto o qué mejorarías con más tiempo?**
 
-_pendiente_
+- **Lo primero, pruebas de integración de verdad.** Todo lo que toca la base de
+  datos está cubierto con la capa simulada, y Testing lo declaró como pendiente
+  en tres informes seguidos en vez de darlo por bueno. Marcar una sesión contra
+  Postgres sólo se ha comprobado a mano.
+- **Pruebas de navegador automatizadas.** Las medidas de objetivos táctiles,
+  contraste y desplazamiento se tomaron a mano en cada revisión; deberían ser
+  una suite que corra sola.
+- **Escribir la especificación con el primer ciclo delante, no antes.** Dos de
+  los cuatro rechazos salieron de reglas mías ambiguas o equivocadas: el
+  contraste del acento y el cero delante en los contadores.
+- **Un límite de contexto para Testing.** Cada revisión parte de cero y hay que
+  volver a contarle el proyecto entero; es la parte más cara del montaje.
+- **Del campus en sí**: recordar qué sesión estaba abierta al filtrar, importar
+  el progreso que el artifact original guardaba en `localStorage`, y una vista
+  de una sesión a pantalla completa para usarla mientras se estudia.
 
 ## 5. Pasos que tiene que hacer Carlos (cuentas propias)
 

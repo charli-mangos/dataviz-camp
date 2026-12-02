@@ -61,6 +61,23 @@ Carlos → Orquestador → Develop → Testing ──(fallos)────┘
 **Nunca** se cierra una tarea sin que Testing la haya aprobado, ni aunque el
 cambio parezca trivial. Un cambio de una línea también pasa por el ciclo.
 
+### De quién es cada fichero de test
+
+Los ficheros de test que escribe Testing llevan como primera línea
+`// Agente Testing · no modificar sin autorización del Orquestador.`
+
+- **Develop no los toca.** Si un cambio suyo rompe uno, eso es señal de que el
+  cambio está mal, y lo dice en su informe en vez de arreglar el test.
+- Cuando un contrato cambia de verdad y el test queda obsoleto, Develop **lo
+  pide**, el Orquestador autoriza **ese fichero y sólo ese**, y Testing juzga
+  después si la adaptación debilitó alguna expectativa. Así se hizo en los
+  ciclos 2 y 3 y funcionó.
+- Un test que fija un comportamiento equivocado es un fallo como cualquier
+  otro: se reporta y se corrige, no se conserva por respeto al autor.
+- Al revés también vale: **Develop no puede escudarse en un fichero ajeno**
+  para justificar una decisión de diseño. Antes de alegarlo, que compruebe de
+  quién es.
+
 ### Cómo delegar
 
 Usa la herramienta de subagentes (`Task` / `Agent`) con `subagent_type:

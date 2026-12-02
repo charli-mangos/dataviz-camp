@@ -31,7 +31,27 @@ const session = {
   outcome: "3 reglas propias en el cuaderno.",
 };
 
-const content = { subjects: [subject], resources: [resource], sessions: [session] };
+const tiposDeRecurso = {
+  lectura: "Lectura",
+  curso: "Curso",
+  herramienta: "Herramienta",
+  datos: "Datos",
+  comunidad: "Comunidad",
+};
+
+/*
+ * El contenido de prueba trae los dos metadatos (`guia` y `tiposDeRecurso`)
+ * porque el cargador los exige: si faltan, la interfaz se degradaría en
+ * silencio y eso es justo lo que la validación tiene que impedir
+ * (directriz 5.2).
+ */
+const content = {
+  guia: "https://claude.ai/artifact/VXEuWowefJXB9ZacBtfkuB",
+  tiposDeRecurso,
+  subjects: [subject],
+  resources: [resource],
+  sessions: [session],
+};
 
 describe("parseCampusContent", () => {
   it("acepta un contenido bien formado y conserva los valores literales", () => {
@@ -77,6 +97,62 @@ describe("parseCampusContent", () => {
     expect(() =>
       parseCampusContent({ ...content, sessions: [{ ...session, steps: [1] }] }),
     ).toThrow(/sessions\[0\]\.steps\[0\]/);
+  });
+});
+
+/*
+ * Los dos metadatos del ciclo 4. No son opcionales: si faltan, la interfaz se
+ * degrada sin avisar —desaparece el enlace de la guía, o las etiquetas pasan a
+ * ser el valor crudo del dato— y eso es justo lo que el cargador tiene que
+ * cortar, nombrando el campo como hace con todo lo demás (directriz 5.2).
+ */
+describe("parseCampusContent, metadatos del contenido", () => {
+  it("lee la URL de la guía del máster", () => {
+    expect(parseCampusContent(content).guideUrl).toBe(
+      "https://claude.ai/artifact/VXEuWowefJXB9ZacBtfkuB",
+    );
+  });
+
+  it("lee las cinco etiquetas de tipo de recurso", () => {
+    expect(parseCampusContent(content).resourceKindLabels).toEqual(tiposDeRecurso);
+  });
+
+  it("rechaza un contenido sin la guía, en vez de quedarse sin enlace", () => {
+    expect(() => parseCampusContent({ ...content, guia: undefined })).toThrow(/guia/);
+  });
+
+  it("rechaza una guía que no es un texto", () => {
+    expect(() => parseCampusContent({ ...content, guia: 42 })).toThrow(/guia/);
+  });
+
+  it("rechaza un contenido sin las etiquetas, en vez de enseñar el valor crudo", () => {
+    expect(() => parseCampusContent({ ...content, tiposDeRecurso: undefined })).toThrow(
+      /tiposDeRecurso/,
+    );
+  });
+
+  it("rechaza unas etiquetas que no son un objeto", () => {
+    expect(() => parseCampusContent({ ...content, tiposDeRecurso: "Lectura" })).toThrow(
+      /tiposDeRecurso/,
+    );
+  });
+
+  it("rechaza que falte una sola de las cinco etiquetas, y dice cuál", () => {
+    expect(() =>
+      parseCampusContent({
+        ...content,
+        tiposDeRecurso: { ...tiposDeRecurso, datos: undefined },
+      }),
+    ).toThrow(/tiposDeRecurso\.datos/);
+  });
+
+  it("rechaza una etiqueta que no es un texto, y dice cuál", () => {
+    expect(() =>
+      parseCampusContent({
+        ...content,
+        tiposDeRecurso: { ...tiposDeRecurso, curso: 7 },
+      }),
+    ).toThrow(/tiposDeRecurso\.curso/);
   });
 });
 

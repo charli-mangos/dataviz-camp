@@ -1,5 +1,6 @@
+import { ResourceCostMark } from "@/components/resource-cost-mark";
 import { MASTER_GUIDE_URL } from "@/lib/campus-links";
-import { getResourcesByIds, type ResourceCost } from "@/lib/campus";
+import { getResourcesByIds } from "@/lib/campus";
 
 /**
  * Los recursos de una sesión, dentro de su desplegable. Cada uno enlazado,
@@ -7,13 +8,6 @@ import { getResourcesByIds, type ResourceCost } from "@/lib/campus";
  */
 export type SessionResourcesProps = {
   resourceIds: readonly string[];
-};
-
-/** Etiqueta visible del coste, como en el artifact original. */
-const COST_LABELS: Record<ResourceCost, string> = {
-  gratis: "gratis",
-  barato: "barato",
-  pago: "de pago",
 };
 
 const LINK =
@@ -52,9 +46,7 @@ export function SessionResources({ resourceIds }: SessionResourcesProps) {
             <span aria-hidden="true">↗</span>
           </a>
 
-          <span className="inline-flex items-center rounded-block border border-line px-2 py-1 font-mono text-label font-medium tracking-label text-ink-soft uppercase">
-            {COST_LABELS[resource.cost]}
-          </span>
+          <ResourceCostMark cost={resource.cost} />
         </li>
       ))}
     </ul>
