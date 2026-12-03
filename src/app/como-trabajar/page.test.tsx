@@ -24,8 +24,8 @@ async function renderPage(): Promise<void> {
 }
 
 const SECTIONS = [
-  "1. El cuaderno del máster",
-  "2. El repo del máster",
+  "1. El cuaderno del campus",
+  "2. El repo del campus",
   "3. El diario visual",
   "4. Publicar las entregas",
   "Cómo es una sesión",
@@ -39,7 +39,7 @@ describe("Cómo trabajar", () => {
     const headings = screen.getAllByRole("heading", { level: 1 });
 
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent("Cómo trabajar en el máster");
+    expect(headings[0]).toHaveTextContent("Cómo trabajar en el campus");
   });
 
   it("trae la entradilla sobre las cuatro herramientas, literal", async () => {
@@ -116,10 +116,10 @@ describe("Cómo trabajar", () => {
     ).toBeInTheDocument();
   });
 
-  it("remite a la rúbrica de la guía del máster, en otra pestaña", async () => {
+  it("remite a la rúbrica de la guía del campus, en otra pestaña", async () => {
     await renderPage();
 
-    const guide = screen.getByRole("link", { name: /guía del máster/ });
+    const guide = screen.getByRole("link", { name: /guía del campus/ });
 
     expect(guide).toHaveAttribute("href", getGuideUrl());
     expect(guide).toHaveAttribute("target", "_blank");

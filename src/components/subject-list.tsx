@@ -13,7 +13,7 @@ export function SubjectList({ completedIds }: SubjectListProps) {
   const subjects = getSubjects();
 
   return (
-    <section aria-labelledby={HEADING_ID} className="flex flex-col gap-4">
+    <section aria-labelledby={HEADING_ID} className="flex flex-col gap-6">
       <InstrumentLabel as="h2" id={HEADING_ID}>
         Asignaturas
       </InstrumentLabel>
@@ -21,7 +21,7 @@ export function SubjectList({ completedIds }: SubjectListProps) {
       {subjects.length === 0 ? (
         <p className="text-ink-soft">Todavía no hay asignaturas cargadas.</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {subjects.map((subject) => (
             <SubjectCard
               key={subject.id}

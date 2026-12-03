@@ -23,9 +23,9 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Data Viz Camp — Campus",
+  title: "dataViz — Campus de visualización y análisis de datos",
   description:
-    "Campus virtual de Data Viz Camp: módulos, lecciones y progreso, pensado para tablet.",
+    "El campus de visualización y análisis de datos: asignaturas, sesiones y progreso, pensado para tablet.",
 };
 
 export const viewport: Viewport = {

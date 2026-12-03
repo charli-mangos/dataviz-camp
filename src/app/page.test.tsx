@@ -35,19 +35,17 @@ if (firstSession === undefined || firstSubject === undefined) {
 }
 
 describe("Inicio", () => {
-  it("muestra el nombre del campus como único encabezado de nivel 1", async () => {
+  it("muestra la marca como único encabezado de nivel 1 (Diseño 2.5.1)", async () => {
     render(await HomePage());
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Data Viz Camp",
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("dataViz");
   });
 
-  it("muestra la bajada del máster", async () => {
+  it("muestra la bajada del campus", async () => {
     render(await HomePage());
 
     expect(
-      screen.getByText("Máster en visualización y análisis de datos"),
+      screen.getByText("Campus de visualización y análisis de datos"),
     ).toBeInTheDocument();
   });
 
@@ -95,13 +93,23 @@ describe("Inicio", () => {
     ).toBeInTheDocument();
   });
 
-  it("enlaza la siguiente sesión con su sitio en el listado de sesiones", async () => {
+  /*
+   * «Abrir sesión» se leía como «entrar en la cuenta», y este botón aparece
+   * justo cuando ya has entrado con la tuya: ahora dice «Ir a la sesión».
+   */
+  it("enlaza la siguiente sesión con su pantalla", async () => {
     render(await HomePage());
 
-    expect(screen.getByRole("link", { name: "Abrir sesión" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ir a la sesión" })).toHaveAttribute(
       "href",
-      `/sesiones#${firstSession.id}`,
+      `/sesiones/${firstSession.id}`,
     );
+  });
+
+  it("no dice «abrir sesión» en ninguna parte de la pantalla", async () => {
+    render(await HomePage());
+
+    expect(screen.queryByText(/abrir sesión/i)).not.toBeInTheDocument();
   });
 
   it("muestra las ocho asignaturas con su enlace a las sesiones", async () => {
@@ -208,7 +216,7 @@ describe("Inicio con cuenta", () => {
 
     render(await HomePage());
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Data Viz Camp");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("dataViz");
     expect(screen.getByText(/No se ha podido cargar tu progreso/)).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(getSubjects().length);
   });

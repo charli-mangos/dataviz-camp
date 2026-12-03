@@ -45,7 +45,7 @@ export function LearnPracticeChart({ data }: LearnPracticeChartProps) {
       eyebrow="Reparto"
       title="Aprender y practicar"
       id={TITLE_ID}
-      intro={`El máster alterna las dos: ${totals.learn} sesiones de aprender y ${totals.practice} de practicar.`}
+      intro={`El campus alterna las dos: ${totals.learn} sesiones de aprender y ${totals.practice} de practicar.`}
       table={{
         caption: label,
         columns: ["Asignatura", "Aprender", "Practicar", "Total"],

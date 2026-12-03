@@ -57,6 +57,67 @@ contra `content/campus.json`, **antes** de escribir (directriz 5.2).
 2.3 La clave primaria compuesta evita duplicados: marcar dos veces la misma
 sesión no crea dos filas.
 
+## 2.6 El cuaderno: notas por sesión
+
+El campus incorpora el cuaderno que hasta ahora vivía fuera, en un fichero
+suelto. Una nota por persona y sesión, escrita en la pantalla de la sesión.
+
+```sql
+-- supabase/migrations/0002_notas.sql
+
+create table public.session_notes (
+  user_id    uuid        not null references auth.users (id) on delete cascade,
+  session_id text        not null,
+  body       text        not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, session_id)
+);
+
+comment on table public.session_notes is
+  'Cuaderno del campus: una nota por persona y sesión. session_id referencia content/campus.json.';
+
+alter table public.session_notes enable row level security;
+
+create policy "cada uno ve sus notas"
+  on public.session_notes for select
+  using (auth.uid() = user_id);
+
+create policy "cada uno escribe sus notas"
+  on public.session_notes for insert
+  with check (auth.uid() = user_id);
+
+create policy "cada uno edita sus notas"
+  on public.session_notes for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+create policy "cada uno borra sus notas"
+  on public.session_notes for delete
+  using (auth.uid() = user_id);
+
+create index session_notes_user_idx on public.session_notes (user_id, updated_at desc);
+```
+
+2.6.1 **Aquí sí hay `update`**, al revés que en `session_progress`: una nota se
+reescribe, no se marca y se desmarca. Guardar es un `upsert` sobre la clave
+primaria; vaciarla del todo **borra la fila**, para no dejar notas vacías.
+
+2.6.2 Mismas reglas que el progreso: `session_id` validado contra
+`content/campus.json` antes de escribir (directriz 5.2), RLS con políticas
+explícitas (5.3), y el acceso a datos en `src/lib/` (5.1).
+
+2.6.3 **Límite de tamaño**: la nota se corta en 10.000 caracteres antes de
+llegar a la base de datos, y la interfaz lo dice. Es un campo de texto libre
+en un proyecto de plan gratuito; sin tope, una pegada accidental puede meter
+megas.
+
+2.6.4 **Sin JavaScript**, como todo lo demás: un `<form>` con su Server Action
+y un botón de guardar. Nada de autoguardado, que exigiría cliente y además
+escribe en la base de datos en cada tecla.
+
+2.6.5 El índice va por `(user_id, updated_at desc)` porque la pantalla
+`/cuaderno` lista las notas de una persona por orden de edición.
+
 ## 3. Autenticación
 
 3.1 **Email y contraseña.** Es lo que permite entregar un usuario de prueba,

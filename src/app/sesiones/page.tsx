@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-import { CampusHeader } from "@/components/campus-header";
+import { CampusBar } from "@/components/campus-bar";
+import { CampusMain } from "@/components/campus-main";
+import { ScreenTitle } from "@/components/screen-title";
 import { SessionsListing } from "@/components/sessions-listing";
 import { getAuthState } from "@/lib/auth";
 import { getCompletedSessions } from "@/lib/completed-sessions";
@@ -20,9 +22,9 @@ import type { RawSearchParams } from "@/lib/session-filters";
  * saca un script, así que sin JavaScript no se vería.
  */
 export const metadata: Metadata = {
-  title: "Sesiones — Data Viz Camp",
+  title: "Sesiones — dataViz",
   description:
-    "Las sesiones del máster agrupadas por asignatura, con sus pasos y sus recursos.",
+    "Las sesiones del campus agrupadas por asignatura, con sus pasos y sus recursos.",
 };
 
 type SesionesPageProps = {
@@ -34,19 +36,21 @@ export default async function SesionesPage({ searchParams }: SesionesPageProps) 
   const completed = await getCompletedSessions(auth);
 
   return (
-    <main className="mx-auto flex w-full max-w-campus flex-1 flex-col gap-6 px-4 py-8 md:px-6 lg:px-10">
-      <CampusHeader
-        user={auth.user}
-        current="/sesiones"
-        title="Sesiones"
-        intro="Las sesiones del máster, agrupadas por asignatura y en orden."
-      />
+    <>
+      <CampusBar user={auth.user} current="/sesiones" />
 
-      <SessionsListing
-        searchParams={await searchParams}
-        signedIn={auth.user !== null}
-        completed={completed}
-      />
-    </main>
+      <CampusMain>
+        <ScreenTitle
+          title="Sesiones"
+          intro="Las sesiones del campus, agrupadas por asignatura y en orden."
+        />
+
+        <SessionsListing
+          searchParams={await searchParams}
+          signedIn={auth.user !== null}
+          completed={completed}
+        />
+      </CampusMain>
+    </>
   );
 }

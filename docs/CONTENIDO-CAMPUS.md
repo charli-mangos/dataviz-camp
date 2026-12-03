@@ -17,6 +17,17 @@ Ese contenido está extraído y versionado en este repositorio:
 La extracción fue **mecánica**, no reescrita a mano: ningún texto se ha
 cambiado, resumido ni inventado.
 
+### Una excepción, autorizada por Carlos
+
+La palabra **«máster» se sustituye por «el campus»** en todos los textos
+visibles, incluidos los portados literalmente del artifact («el cuaderno del
+máster» → «el cuaderno del campus»). Es una decisión de marca del dueño del
+contenido, tomada el 03-12-2026, y es la **única** licencia sobre la
+literalidad que exige la directriz 4.2. No autoriza ninguna otra reescritura:
+el resto de los textos siguen siendo literales.
+
+La marca pasa a ser **`dataViz`** (ver `docs/DISENO.md` 2.5.1).
+
 ## Qué hay dentro
 
 - **8 asignaturas**: A1–A7 más el TFM.

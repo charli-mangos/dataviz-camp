@@ -48,7 +48,7 @@ export function ResourcesLibrary({ searchParams }: ResourcesLibraryProps) {
     <div className="flex flex-col gap-6">
       <ResourceFilterBar subjects={subjects} filters={filters} kindLabels={labels} />
 
-      <section aria-labelledby={LIBRARY_ID} className="flex flex-col gap-4">
+      <section aria-labelledby={LIBRARY_ID} className="flex flex-col gap-6">
         {/*
          * El recuento va aquí y no en la barra: la barra se desplaza en
          * horizontal en anchos estrechos y el dato que dice si el filtro ha
@@ -67,7 +67,7 @@ export function ResourcesLibrary({ searchParams }: ResourcesLibraryProps) {
         {visible.length === 0 ? (
           <ResourcesEmpty />
         ) : (
-          <ul className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visible.map((resource) => (
               <ResourceCard
                 key={resource.id}

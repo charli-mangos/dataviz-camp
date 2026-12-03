@@ -29,7 +29,7 @@ describe("ResourceKindChart", () => {
 
     expect(
       screen.getByRole("img", {
-        name: "Recursos por tipo: 62 recursos del máster; Lectura 18, Curso 13, Herramienta 19, Datos 9, Comunidad 3",
+        name: "Recursos por tipo: 62 recursos del campus; Lectura 18, Curso 13, Herramienta 19, Datos 9, Comunidad 3",
       }),
     ).toBeInTheDocument();
   });
@@ -68,7 +68,7 @@ describe("ResourceKindChart", () => {
     );
 
     expect(
-      screen.getByRole("img", { name: /^Recursos por tipo: 0 recursos del máster/ }),
+      screen.getByRole("img", { name: /^Recursos por tipo: 0 recursos del campus/ }),
     ).toBeInTheDocument();
   });
 });

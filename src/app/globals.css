@@ -107,8 +107,8 @@
   --spacing-cell-gap: 3px;
   --spacing-bar: 4px;
 
-  /* Ancho máximo de contenido: 1120 px (Diseño 1.6). */
-  --container-campus: 1120px;
+  /* Ancho máximo de contenido: 1280 px (Diseño 1.6). */
+  --container-campus: 1280px;
 }
 
 body {

@@ -6,7 +6,16 @@ import { SessionMarks } from "@/components/session-marks";
 import { sessionCode } from "@/lib/session-code";
 import type { Session, Subject } from "@/lib/campus";
 
-/** La sesión que toca ahora, en el bloque enfatizado de la pantalla. */
+/**
+ * La sesión que toca ahora, en el bloque enfatizado de la pantalla.
+ *
+ * El botón dice «Ir a la sesión» y no «Abrir sesión»: en español eso último
+ * significa también entrar en la cuenta, y este panel sale precisamente cuando
+ * ya has entrado.
+ *
+ * Y lleva a la pantalla de la sesión, no al ancla del listado: ahora que cada
+ * sesión tiene la suya, mandar a la lista era dejar el trabajo a medias.
+ */
 export type NextSessionPanelProps = {
   session: Session | null;
   subject: Subject | null;
@@ -54,10 +63,10 @@ export function NextSessionPanel({ session, subject }: NextSessionPanelProps) {
       {firstStep !== undefined ? <p>{firstStep}</p> : null}
 
       <Link
-        href={`/sesiones#${session.id}`}
+        href={`/sesiones/${session.id}`}
         className="inline-flex min-h-11 items-center justify-center self-start rounded-block bg-accent px-4 text-sm font-medium text-on-accent active:bg-ink active:text-paper"
       >
-        Abrir sesión
+        Ir a la sesión
       </Link>
     </Panel>
   );

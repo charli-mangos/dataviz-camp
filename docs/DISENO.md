@@ -38,8 +38,17 @@ dato sigue siendo `A1-01`.
 entradilla en sans, texto en sans. Cada pantalla se lee de un vistazo sabiendo
 qué es lo importante.
 
-1.6 **Densidad con aire.** Ancho máximo de contenido: 1120 px. Texto de lectura
-larga, a 68 caracteres como mucho.
+1.6 **Densidad con aire, pero sin perderse.** Ancho máximo de contenido:
+**1280 px**. Texto de lectura larga, a 68 caracteres como mucho.
+
+1.6.1 **El aire va dentro, no a los lados.** En una pantalla grande, un bloque
+estrecho flotando en medio hace que el campus parezca pobre. El margen lateral
+mínimo es de 24 px y el contenido crece hasta el ancho máximo; el aire se
+reparte entre los bloques, no alrededor de todo.
+
+1.6.2 **Ritmo vertical regular**: 24 px entre bloques de la misma sección,
+48 px entre secciones. Nada de huecos sueltos de 80 px entre dos cosas que se
+leen seguidas.
 
 1.7 **Nada de emojis ni iconos decorativos.** Si hace falta un símbolo, es
 geométrico.
@@ -84,6 +93,19 @@ dentro de los gráficos** (sección 5).
 #222120`, `--ink #f0eeea`, `--ink-soft #9a968e`, `--line #2e2c29`,
 `--line-strong #f0eeea`, `--accent #eb6834`, `--on-accent #14130f`,
 `--link #86b6ef`, `--done #3987e5`. Mismo contrato, misma sobriedad.
+
+### 2.5.1 La marca
+
+La marca es **`dataViz`**: una palabra, minúscula la `d` y mayúscula la `V`.
+No lleva «Camp» ni ninguna coletilla.
+
+- Va en serif, en el mayor tamaño de la pantalla de Inicio, y en la cabecera
+  en tamaño de bloque.
+- **No lleva antetítulo encima.** El «CAMPUS VIRTUAL» que había desaparece: la
+  marca no necesita que le expliquen lo que es.
+- Debajo, la bajada: «Campus de visualización y análisis de datos».
+- No se escribe en mayúsculas, ni se parte en dos líneas, ni se le cambia la
+  caja interna: siempre `dataViz`.
 
 ### 2.6 Tipografía
 
@@ -147,6 +169,18 @@ mayúsculas. `ENTREGA` e `HITO` con fondo `--ink` y texto `--paper`.
 
 3.8 Sin bibliotecas de componentes ni de gráficos: Tailwind, HTML semántico y
 **SVG escrito a mano**.
+
+3.9 **Cabecera fija.** La cabecera se queda arriba al desplazar, para poder
+cambiar de sección desde cualquier punto de una lista de 88 sesiones.
+
+- Fondo `--surface`, filete de 1 px abajo, sin sombra (Diseño 1.2).
+- **Compacta**: en una tablet apaisada hay 768 px de alto y la cabecera no
+  puede comerse más de ~72 px. La marca va en tamaño de bloque, no de
+  titular, y la bajada no viaja con ella.
+- Mantiene los 44 px de objetivo táctil y los 8 px de separación (4.3), y en
+  anchos estrechos la fila de secciones se desplaza en horizontal (4.2).
+- Los anclajes (`:target`) necesitan `scroll-margin-top` suficiente para no
+  quedar debajo de ella.
 
 ## 4. Tablet
 

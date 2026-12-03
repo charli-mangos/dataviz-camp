@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { SessionRow } from "@/components/session-row";
+import { SESSION_DETAILS_GROUP, SessionRow } from "@/components/session-row";
 import type { Session } from "@/lib/campus";
 import type { SessionDoneContext } from "@/lib/session-done";
 
@@ -66,6 +66,14 @@ describe("SessionRow", () => {
     expect(document.getElementById("A1-07")).not.toBeNull();
   });
 
+  it("el título lleva a la pantalla de la sesión", () => {
+    renderRow();
+
+    expect(
+      screen.getByRole("link", { name: "Primeros gráficos en Datawrapper" }),
+    ).toHaveAttribute("href", "/sesiones/A1-07");
+  });
+
   it("empieza cerrada y se abre al tocar el resumen", async () => {
     const user = userEvent.setup();
     renderRow();
@@ -74,9 +82,19 @@ describe("SessionRow", () => {
 
     expect(details).not.toHaveAttribute("open");
 
-    await user.click(screen.getByText("Primeros gráficos en Datawrapper"));
+    // Se toca el número, que es resumen pero no es el enlace del título: al
+    // tocar el título se navega a la sesión y no se despliega nada.
+    await user.click(screen.getByText("07"));
 
     expect(details).toHaveAttribute("open");
+  });
+
+  it("comparte el grupo del acordeón con las demás sesiones", () => {
+    renderRow();
+
+    // Mismo `name` en todas: el navegador cierra la que estuviera abierta al
+    // abrir otra, sin una línea de JavaScript.
+    expect(screen.getByRole("group")).toHaveAttribute("name", SESSION_DETAILS_GROUP);
   });
 
   it("detalla qué hacer, el resultado y los recursos", () => {

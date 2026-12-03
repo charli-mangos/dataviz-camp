@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { InstrumentLabel } from "@/components/instrument-label";
 import { Notice } from "@/components/notice";
+import { ProgressNotice } from "@/components/progress-notice";
 import { SessionFilterBar } from "@/components/session-filter-bar";
 import { SessionGroup } from "@/components/session-group";
 import { SessionsEmpty } from "@/components/sessions-empty";
@@ -35,7 +36,7 @@ import { groupSessionsBySubject } from "@/lib/session-groups";
  */
 export type SessionsListingProps = {
   searchParams: RawSearchParams;
-  /** Hay sesión iniciada: sólo entonces las casillas guardan algo. */
+  /** Hay cuenta dentro: sólo entonces las casillas guardan algo. */
   signedIn: boolean;
   /** El progreso de la persona, o la lista vacía con su aviso. */
   completed: CompletedSessions;
@@ -86,15 +87,7 @@ export function SessionsListing({
     <div className="flex flex-col gap-6">
       <SessionFilterBar subjects={subjects} filters={filters} />
 
-      {completed.unavailable || saveFailed ? (
-        <Notice label="Aviso" role="status">
-          <p>
-            {saveFailed && !completed.unavailable
-              ? "No se ha podido guardar ese cambio. El temario se ve entero; vuelve a probar en un momento."
-              : "No se ha podido cargar tu progreso ahora mismo. El temario se ve entero; vuelve a probar en un momento."}
-          </p>
-        </Notice>
-      ) : null}
+      <ProgressNotice unavailable={completed.unavailable} saveFailed={saveFailed} />
 
       {!signedIn && !completed.unavailable ? (
         <Notice label="Sin cuenta">
@@ -112,7 +105,7 @@ export function SessionsListing({
         </Notice>
       ) : null}
 
-      <section aria-labelledby={LISTING_ID} className="flex flex-col gap-8">
+      <section aria-labelledby={LISTING_ID} className="flex flex-col gap-6">
         {/*
          * El recuento va aquí y no en la barra: la barra se desplaza en
          * horizontal en anchos estrechos y el dato que dice si el filtro ha
@@ -131,15 +124,18 @@ export function SessionsListing({
         {groups.length === 0 ? (
           <SessionsEmpty />
         ) : (
-          groups.map((group) => (
-            <SessionGroup
-              key={group.subject.id}
-              subject={group.subject}
-              sessions={group.sessions}
-              progress={subjectProgress(group.subject.id, completedIds)}
-              doneContext={doneContext}
-            />
-          ))
+          /* 48 px entre asignaturas, que son secciones (Diseño 1.6.2). */
+          <div className="flex flex-col gap-12">
+            {groups.map((group) => (
+              <SessionGroup
+                key={group.subject.id}
+                subject={group.subject}
+                sessions={group.sessions}
+                progress={subjectProgress(group.subject.id, completedIds)}
+                doneContext={doneContext}
+              />
+            ))}
+          </div>
         )}
       </section>
     </div>

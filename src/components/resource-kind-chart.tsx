@@ -36,14 +36,14 @@ export function ResourceKindChart({ data, labels, total }: ResourceKindChartProp
   const height = Math.max(data.length * ROW, ROW);
 
   const parts = data.map((item) => `${labels[item.id]} ${item.value}`).join(", ");
-  const label = `Recursos por tipo: ${total} recursos del máster; ${parts}`;
+  const label = `Recursos por tipo: ${total} recursos del campus; ${parts}`;
 
   return (
     <ChartBlock
       eyebrow="Biblioteca"
       title="Recursos por tipo"
       id={TITLE_ID}
-      intro={`Los ${total} recursos del máster, por tipo. Los filtros no cambian este gráfico.`}
+      intro={`Los ${total} recursos del campus, por tipo. Los filtros no cambian este gráfico.`}
       table={{
         caption: label,
         columns: ["Tipo", "Recursos", "%"],

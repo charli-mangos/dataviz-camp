@@ -1,10 +1,13 @@
 import { ResourceCostMark } from "@/components/resource-cost-mark";
-import { MASTER_GUIDE_URL } from "@/lib/campus-links";
-import { getResourcesByIds } from "@/lib/campus";
+import { getGuideUrl, getResourcesByIds } from "@/lib/campus";
 
 /**
  * Los recursos de una sesión, dentro de su desplegable. Cada uno enlazado,
  * con su marca de coste y abriendo en una pestaña nueva.
+ *
+ * La URL de la guía sale de `getGuideUrl()`, es decir de la clave `guia` del
+ * contenido, como en el resto del campus: aquí había una constante escrita a
+ * mano que era justo lo que `campus-metadata.test.ts` pide que no haya.
  */
 export type SessionResourcesProps = {
   resourceIds: readonly string[];
@@ -21,7 +24,7 @@ export function SessionResources({ resourceIds }: SessionResourcesProps) {
       <p className="text-ink-soft">
         Trabajo propio con lo que ya tienes. La rúbrica está en la{" "}
         <a
-          href={MASTER_GUIDE_URL}
+          href={getGuideUrl()}
           target="_blank"
           rel="noopener"
           className={LINK}

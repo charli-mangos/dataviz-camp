@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 
-import { CampusHeader } from "@/components/campus-header";
+import { CampusBar } from "@/components/campus-bar";
+import { CampusMain } from "@/components/campus-main";
 import { ResourceCharts } from "@/components/resource-charts";
 import { ResourcesLibrary } from "@/components/resources-library";
+import { ScreenTitle } from "@/components/screen-title";
 import { getAuthState } from "@/lib/auth";
 import { getResources } from "@/lib/campus";
 import type { RawSearchParams } from "@/lib/search-params";
 
 /**
- * Recursos: la biblioteca del máster, con sus filtros por asignatura, tipo y
+ * Recursos: la biblioteca del campus, con sus filtros por asignatura, tipo y
  * coste.
  *
  * Es un Server Component y el estado de los filtros vive en la URL
@@ -20,9 +22,9 @@ import type { RawSearchParams } from "@/lib/search-params";
  * va detrás de un boundary sólo lo saca de ahí un script.
  */
 export const metadata: Metadata = {
-  title: "Recursos — Data Viz Camp",
+  title: "Recursos — dataViz",
   description:
-    "La biblioteca del máster: lecturas, cursos, herramientas, datos y comunidad.",
+    "La biblioteca del campus: lecturas, cursos, herramientas, datos y comunidad.",
 };
 
 type RecursosPageProps = {
@@ -33,17 +35,19 @@ export default async function RecursosPage({ searchParams }: RecursosPageProps) 
   const auth = await getAuthState();
 
   return (
-    <main className="mx-auto flex w-full max-w-campus flex-1 flex-col gap-6 px-4 py-8 md:px-6 lg:px-10">
-      <CampusHeader
-        user={auth.user}
-        current="/recursos"
-        title="Biblioteca de recursos"
-        intro={`${getResources().length} recursos del máster, casi todos gratuitos, con cuántas sesiones usan cada uno.`}
-      />
+    <>
+      <CampusBar user={auth.user} current="/recursos" />
 
-      <ResourceCharts />
+      <CampusMain>
+        <ScreenTitle
+          title="Biblioteca de recursos"
+          intro={`${getResources().length} recursos del campus, casi todos gratuitos, con cuántas sesiones usan cada uno.`}
+        />
 
-      <ResourcesLibrary searchParams={await searchParams} />
-    </main>
+        <ResourceCharts />
+
+        <ResourcesLibrary searchParams={await searchParams} />
+      </CampusMain>
+    </>
   );
 }

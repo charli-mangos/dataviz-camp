@@ -8,17 +8,15 @@ import { CAMPUS_VIEWS, CampusNav } from "@/components/campus-nav";
  * se marca con `aria-current="page"` y no depende de ningún script ni del
  * `hover` (directriz 3.3). Se busca por rol accesible (directriz 6.3).
  */
-const GUIDE = "https://ejemplo.es/guia";
-
 describe("CampusNav", () => {
   it("se presenta como la navegación de secciones", () => {
-    render(<CampusNav current="/" guideUrl={GUIDE} />);
+    render(<CampusNav current="/" />);
 
     expect(screen.getByRole("navigation", { name: "Secciones" })).toBeInTheDocument();
   });
 
   it("ofrece las cuatro vistas del campus con su ruta", () => {
-    render(<CampusNav current="/" guideUrl={GUIDE} />);
+    render(<CampusNav current="/" />);
 
     for (const view of CAMPUS_VIEWS) {
       expect(screen.getByRole("link", { name: view.label })).toHaveAttribute(
@@ -29,7 +27,7 @@ describe("CampusNav", () => {
   });
 
   it("marca la pantalla actual y sólo ésa", () => {
-    render(<CampusNav current="/recursos" guideUrl={GUIDE} />);
+    render(<CampusNav current="/recursos" />);
 
     const current = screen
       .getAllByRole("link")
@@ -40,26 +38,27 @@ describe("CampusNav", () => {
   });
 
   it("no marca como actual la vista en la que no estamos", () => {
-    render(<CampusNav current="/recursos" guideUrl={GUIDE} />);
+    render(<CampusNav current="/recursos" />);
 
     expect(screen.getByRole("link", { name: "Sesiones" })).not.toHaveAttribute(
       "aria-current",
     );
   });
 
-  it("enlaza la guía del máster en otra pestaña, con rel noopener", () => {
-    render(<CampusNav current="/" guideUrl={GUIDE} />);
+  it("no lleva más enlaces que las cuatro vistas del campus", () => {
+    render(<CampusNav current="/" />);
 
-    const guide = screen.getByRole("link", { name: /Guía del máster/ });
-
-    expect(guide).toHaveAttribute("href", GUIDE);
-    expect(guide).toHaveAttribute("target", "_blank");
-    expect(guide.getAttribute("rel")).toContain("noopener");
+    expect(screen.getAllByRole("link")).toHaveLength(CAMPUS_VIEWS.length);
   });
 
-  it("no lleva más enlaces que las cuatro vistas y la guía", () => {
-    render(<CampusNav current="/" guideUrl={GUIDE} />);
+  it("ya no enlaza la guía del máster: ésa vive en el contenido", () => {
+    render(<CampusNav current="/" />);
 
-    expect(screen.getAllByRole("link")).toHaveLength(CAMPUS_VIEWS.length + 1);
+    expect(screen.queryByRole("link", { name: /guía/i })).not.toBeInTheDocument();
+
+    // Ninguna de las cuatro se va fuera de la app.
+    for (const link of screen.getAllByRole("link")) {
+      expect(link).not.toHaveAttribute("target");
+    }
   });
 });

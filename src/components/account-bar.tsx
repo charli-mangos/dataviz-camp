@@ -5,8 +5,12 @@ import type { CampusUser } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
 
 /**
- * Quién ha entrado, en la cabecera: sin sesión, un enlace a `/entrar`; con
- * sesión, el correo y el botón de salir.
+ * Quién ha entrado, en la cabecera: sin cuenta, un enlace a `/entrar`; con
+ * cuenta, el correo y el botón de salir.
+ *
+ * Los textos hablan de la **cuenta**, nunca de «sesión»: en el campus una
+ * sesión es una clase del campus y «iniciar sesión» significaría dos cosas a la
+ * vez.
  *
  * Salir es un `<form>` con su Server Action, no un enlace: cambia el estado
  * del servidor. Y funciona sin JavaScript, como el resto.

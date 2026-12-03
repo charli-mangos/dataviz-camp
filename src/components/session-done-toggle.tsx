@@ -11,7 +11,7 @@ import { MARK, PROGRESS_FIELD, UNMARK } from "@/lib/session-done";
  *
  * Es un `<form>` con su Server Action por sesión: sin JavaScript se envía, se
  * guarda y se vuelve a la misma URL con sus filtros y a esta misma sesión, por
- * su ancla.
+ * su ancla. La usan el listado y la pantalla de una sesión.
  *
  * Sin cuenta no hay casilla, porque no habría dónde guardar la marca: va un
  * enlace a `/entrar` que lo dice en su nombre accesible.
@@ -19,7 +19,7 @@ import { MARK, PROGRESS_FIELD, UNMARK } from "@/lib/session-done";
 export type SessionDoneToggleProps = {
   session: Pick<Session, "id" | "title">;
   done: boolean;
-  /** Hay sesión iniciada. */
+  /** Hay cuenta dentro. */
   signedIn: boolean;
   /** La URL a la que volver después de marcar, con los filtros puestos. */
   returnPath: string;

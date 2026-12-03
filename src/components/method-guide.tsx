@@ -4,7 +4,7 @@ import { Panel } from "@/components/panel";
 import { getResourcesByIds } from "@/lib/campus";
 
 /**
- * «Cómo trabajar»: el método del máster, portado del artifact original
+ * «Cómo trabajar»: el método del campus, portado del artifact original
  * (`content/fuente/campus-dataviz-artifact.html`, función `metodo()`).
  *
  * Los textos son los del artifact, literales: no se reescriben ni se resumen
@@ -13,7 +13,7 @@ import { getResourcesByIds } from "@/lib/campus";
  * que la línea se lea sin perderse.
  */
 export type MethodGuideProps = {
-  /** URL de la guía del máster, de donde sale la rúbrica. */
+  /** URL de la guía del campus, de donde sale la rúbrica. */
   guideUrl: string;
 };
 
@@ -60,8 +60,8 @@ export function MethodGuide({ guideUrl }: MethodGuideProps) {
   const [society] = getResourcesByIds(["dvs"]);
 
   return (
-    <div className="flex max-w-[68ch] flex-col gap-4">
-      <MethodSection id="cuaderno" title="1. El cuaderno del máster">
+    <div className="flex max-w-[68ch] flex-col gap-6">
+      <MethodSection id="cuaderno" title="1. El cuaderno del campus">
         <p>
           Un único archivo donde apuntas lo que aprendes en cada sesión de tipo{" "}
           <b>Aprender</b>. Puede ser <code className={CODE}>notas.md</code> dentro de
@@ -91,7 +91,7 @@ Enlaces útiles: ...`}</pre>
         </p>
       </MethodSection>
 
-      <MethodSection id="repo" title="2. El repo del máster">
+      <MethodSection id="repo" title="2. El repo del campus">
         <p>
           Un repositorio público en GitHub, por ejemplo{" "}
           <code className={CODE}>master-dataviz</code>, con una carpeta por
@@ -131,7 +131,7 @@ Enlaces útiles: ...`}</pre>
         </p>
 
         <p>
-          Al acabar el máster tendrás un archivo de referencias propio para
+          Al acabar el campus tendrás un archivo de referencias propio para
           inspirarte.
         </p>
       </MethodSection>
@@ -153,7 +153,7 @@ Enlaces útiles: ...`}</pre>
         <p>
           Además, compártela en LinkedIn. Para revisarla antes, usa la rúbrica de la{" "}
           <a href={guideUrl} target="_blank" rel="noopener" className={LINK}>
-            guía del máster
+            guía del campus
             <span aria-hidden="true">↗</span>
           </a>
           .

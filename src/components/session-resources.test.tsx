@@ -1,9 +1,14 @@
 // Agente Testing · no modificar sin autorización del Orquestador.
+// Adaptado por Develop en el ciclo 6, con autorización del Orquestador: la URL
+// de la guía deja de salir de una constante escrita a mano (`campus-links.ts`,
+// ya borrado) y sale de la clave `guia` del contenido, como pide
+// `campus-metadata.test.ts`. Cambian dos líneas, el import y su uso; la
+// comprobación es la misma y el valor también.
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { SessionResources } from "@/components/session-resources";
-import { MASTER_GUIDE_URL } from "@/lib/campus-links";
+import { getGuideUrl } from "@/lib/campus";
 
 /**
  * Los recursos salen de `content/campus.json` (directriz 4.2), así que los ids
@@ -69,7 +74,7 @@ describe("SessionResources", () => {
     expect(screen.getByText(/Trabajo propio con lo que ya tienes/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /guía/ })).toHaveAttribute(
       "href",
-      MASTER_GUIDE_URL,
+      getGuideUrl(),
     );
   });
 

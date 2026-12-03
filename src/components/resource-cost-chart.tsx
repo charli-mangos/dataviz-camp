@@ -47,7 +47,7 @@ export function ResourceCostChart({ data, total }: ResourceCostChartProps) {
   const parts = data
     .map((item) => `${COST_LABELS[item.id].toLowerCase()} ${item.value} (${item.percent}%)`)
     .join(", ");
-  const label = `Coste de los recursos: de ${total} recursos del máster, ${parts}`;
+  const label = `Coste de los recursos: de ${total} recursos del campus, ${parts}`;
 
   const free = data.find((item) => item.id === "gratis");
 
@@ -58,8 +58,8 @@ export function ResourceCostChart({ data, total }: ResourceCostChartProps) {
       id={TITLE_ID}
       intro={
         free === undefined
-          ? `Los ${total} recursos del máster, por coste.`
-          : `${free.value} de los ${total} recursos son gratis: el ${free.percent}% del máster.`
+          ? `Los ${total} recursos del campus, por coste.`
+          : `${free.value} de los ${total} recursos son gratis: el ${free.percent}% del campus.`
       }
       table={{
         caption: label,

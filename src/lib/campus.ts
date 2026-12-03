@@ -21,6 +21,13 @@ import {
   progressOf,
   type ProgressCount,
 } from "@/lib/progress";
+import {
+  findSession,
+  sessionNeighbours,
+  type SessionNeighbours,
+} from "@/lib/session-navigation";
+
+export type { SessionNeighbours } from "@/lib/session-navigation";
 
 export type {
   CampusContent,
@@ -47,7 +54,7 @@ export function getCampusContent(): CampusContent {
 }
 
 /**
- * URL de la guía del máster. Sale de la clave `guia` de `content/campus.json`:
+ * URL de la guía del campus. Sale de la clave `guia` de `content/campus.json`:
  * la navegación la enlaza desde ahí y no desde una constante escrita a mano.
  *
  * El cargador la exige, así que aquí siempre hay una: si faltara en el
@@ -85,6 +92,19 @@ export function getResources(): readonly Resource[] {
 /** La asignatura con ese código (`A1`…`TFM`), o `null` si no existe. */
 export function getSubject(subjectId: string): Subject | null {
   return content.subjects.find((subject) => subject.id === subjectId) ?? null;
+}
+
+/**
+ * La sesión con ese id (`A1-03`), o `null` si no está en el temario. La
+ * pantalla de una sesión la usa para decidir si responde o da 404.
+ */
+export function getSession(sessionId: string): Session | null {
+  return findSession(content.sessions, sessionId);
+}
+
+/** La sesión anterior y la siguiente, en el orden del campus. */
+export function getSessionNeighbours(sessionId: string): SessionNeighbours {
+  return sessionNeighbours(content.sessions, sessionId);
 }
 
 /** Las sesiones de una asignatura, en orden de `number`. */

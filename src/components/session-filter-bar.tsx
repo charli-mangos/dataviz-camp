@@ -25,7 +25,7 @@ export type SessionFilterBarProps = {
 export function SessionFilterBar({ subjects, filters }: SessionFilterBarProps) {
   return (
     <section aria-label="Filtros" className="flex flex-col border-y border-line py-4">
-      <div className="-mx-4 overflow-x-auto px-4 md:-mx-6 md:px-6 lg:mx-0 lg:overflow-x-visible lg:px-0">
+      <div className="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:overflow-x-visible lg:px-0">
         <div className="flex w-max min-w-full items-end gap-4 lg:w-auto lg:flex-wrap">
           <SessionSearchForm filters={filters} />
 

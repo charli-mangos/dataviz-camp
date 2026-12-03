@@ -18,7 +18,7 @@ describe("ResourceCostChart", () => {
 
     expect(
       screen.getByRole("img", {
-        name: "Coste de los recursos: de 62 recursos del máster, gratis 59 (95%), barato 2 (3%), de pago 1 (2%)",
+        name: "Coste de los recursos: de 62 recursos del campus, gratis 59 (95%), barato 2 (3%), de pago 1 (2%)",
       }),
     ).toBeInTheDocument();
   });
@@ -34,11 +34,11 @@ describe("ResourceCostChart", () => {
     expect(chart).toHaveTextContent("1 · 2%");
   });
 
-  it("cuenta en la entradilla cuánto del máster es gratis", () => {
+  it("cuenta en la entradilla cuánto del campus es gratis", () => {
     render(<ResourceCostChart data={data} total={62} />);
 
     expect(
-      screen.getByText("59 de los 62 recursos son gratis: el 95% del máster."),
+      screen.getByText("59 de los 62 recursos son gratis: el 95% del campus."),
     ).toBeInTheDocument();
   });
 

@@ -29,7 +29,7 @@ export const UNMARK = "0";
  */
 export type SessionDoneContext = {
   completed: ReadonlySet<string>;
-  /** Hay sesión iniciada: sólo entonces hay casilla, y no un enlace a `/entrar`. */
+  /** Hay cuenta dentro: sólo entonces hay casilla, y no un enlace a `/entrar`. */
   signedIn: boolean;
   /** La URL actual con sus filtros, para volver a ella al marcar. */
   returnPath: string;

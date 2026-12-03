@@ -1,4 +1,10 @@
 // Agente Testing · no modificar sin autorización del Orquestador.
+// Adaptado por Develop en el ciclo 6, con autorización del Orquestador: el
+// encargo era justamente ese copy. «Abrir sesión» pasa a «Ir a la sesión»
+// (en español «abrir sesión» es también entrar en la cuenta, y el botón sale
+// cuando ya has entrado) y el botón lleva ya a la pantalla de la sesión,
+// `/sesiones/A4-07`, en vez del ancla del listado. No se ha quitado ninguna
+// comprobación: siguen siendo las mismas, con el texto y la ruta nuevos.
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -44,12 +50,12 @@ describe("NextSessionPanel", () => {
     expect(screen.getByText("Monta un eje con d3-scale.")).toBeInTheDocument();
   });
 
-  it("enlaza al sitio de la sesión en el listado", () => {
+  it("enlaza a la pantalla de la sesión", () => {
     render(<NextSessionPanel session={session} subject={subject} />);
 
-    expect(screen.getByRole("link", { name: "Abrir sesión" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ir a la sesión" })).toHaveAttribute(
       "href",
-      "/sesiones#A4-07",
+      "/sesiones/A4-07",
     );
   });
 
@@ -57,7 +63,7 @@ describe("NextSessionPanel", () => {
     render(<NextSessionPanel session={null} subject={null} />);
 
     expect(screen.getByText("Has terminado todas las sesiones.")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Abrir sesión" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Ir a la sesión" })).not.toBeInTheDocument();
   });
 
   it("aguanta una sesión sin pasos", () => {
@@ -74,6 +80,6 @@ describe("NextSessionPanel", () => {
     render(<NextSessionPanel session={session} subject={null} />);
 
     expect(screen.queryByText("Visualización web")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Abrir sesión" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ir a la sesión" })).toBeInTheDocument();
   });
 });
